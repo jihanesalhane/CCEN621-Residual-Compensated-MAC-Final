@@ -1,0 +1,14 @@
+VCD info: dumpfile project11/mac_tt_wrapper_32x8.vcd opened for output.
+PASS: ACC byte 0 = 24
+PASS: ACC byte 1 = 01
+PASS: ACC byte 2 = 00
+PASS: ACC byte 3 = 00
+PASS: Residual readback
+PASS: ACC byte 0 = 00
+PASS: ACC byte 1 = 00
+PASS: ACC byte 2 = 00
+PASS: ACC byte 3 = 00
+--------------------------------------
+ALL 32/8 WRAPPER TESTS PASSED
+--------------------------------------
+project11/tb_mac_tt_wrapper_32x8.v:132: $finish called at 676000 (1ps)

@@ -15,7 +15,7 @@ module tt_um_ccen621 (
 );
 
     mac_tt_wrapper #(
-        .ACC_WIDTH(24),
+        .ACC_WIDTH(32),
         .RES_WIDTH(8),
         .SHIFT(2)
     ) mac_interface (
