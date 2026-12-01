@@ -1,0 +1,4 @@
+--------------------------------
+ALL 32/8 DATAPATH TESTS PASSED
+--------------------------------
+evidence/tb_mac_32x8.v:168: $finish called at 510000 (1ps)
