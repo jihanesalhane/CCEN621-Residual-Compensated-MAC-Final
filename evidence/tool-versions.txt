@@ -1,0 +1,41 @@
+CCEN 621 - Project 11
+Residual-Compensated INT4 MAC
+
+Operating environment:
+Windows 11 + WSL2 + Ubuntu 26.04.1 LTS
+Docker Desktop 29.9.3
+
+Development tools:
+Python 3.12.16
+Icarus Verilog 12.0
+Yosys 0.52
+GTKWave installed
+uv 0.13.10
+
+ASIC design:
+PDK: gf180mcuD
+Standard-cell family: sc_mcu7t5v0
+Typical corner: TT, 25C, 1.80V
+LibreLane: 3.0.14
+
+Initial exercises:
+Inverter simulation: PASS
+Inverter synthesis: PASS
+AND gate simulation: PASS
+AND gate synthesis: PASS
+
+Note:
+Initial example hardening completed with warnings.
+
+GF180 technology library:
+Process variant: gf180mcuD
+Standard-cell family: sc_mcu7t5v0
+Timing corner: TT (typical)
+Nominal temperature: 25 C
+Nominal voltage: 1.80 V
+Liberty file: gf180mcu_fd_sc_mcu7t5v0__tt_025C_1v80.lib
+LEF file: gf180mcu_fd_sc_mcu7t5v0.lef
+
+Synthesis note:
+Inverter and AND gate reports are generic Yosys synthesis,
+not GF180 technology-mapped area reports.

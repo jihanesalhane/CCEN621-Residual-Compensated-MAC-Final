@@ -1,0 +1,36 @@
+
+FILE: project11/switch_truncate.vcd
+-------------------------------------------------------
+accumulator:
+  Bit transitions: 2535
+  Value changes:   811
+baseline_accumulator:
+  Bit transitions: 2342
+  Value changes:   810
+residual:
+  Bit transitions: 3049
+  Value changes:   646
+
+FILE: project11/switch_nearest.vcd
+-------------------------------------------------------
+accumulator:
+  Bit transitions: 2700
+  Value changes:   879
+baseline_accumulator:
+  Bit transitions: 2492
+  Value changes:   878
+residual:
+  Bit transitions: 2851
+  Value changes:   572
+
+FILE: project11/switch_stochastic.vcd
+-------------------------------------------------------
+accumulator:
+  Bit transitions: 2723
+  Value changes:   884
+baseline_accumulator:
+  Bit transitions: 2487
+  Value changes:   859
+residual:
+  Bit transitions: 3097
+  Value changes:   651

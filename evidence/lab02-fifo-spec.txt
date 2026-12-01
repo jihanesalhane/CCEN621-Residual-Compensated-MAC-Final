@@ -1,0 +1,43 @@
+LAB 02 - FIFO SPECIFICATION
+
+Data width: 8 bits
+FIFO depth: 4 entries
+
+Inputs:
+- clk
+- reset
+- write
+- read
+- clear_error
+- data_in[7:0]
+
+Outputs:
+- data_out[7:0]
+- full
+- empty
+- almost_full
+- valid
+- error
+
+Behavior:
+- Reset clears the FIFO and all status flags.
+- Write stores one byte when space is available.
+- Read removes the oldest stored byte.
+- Full means occupancy is 4.
+- Empty means occupancy is 0.
+- Almost_full means occupancy is 3 or 4.
+- Overflow and underflow set a sticky error flag.
+- clear_error clears the error flag.
+- Simultaneous read and write are supported.
+- Data width remains 8 bits, including bit 7.
+
+
+Simultaneous operation policy:
+- At occupancy 1 to 3, perform read and write together.
+- At full occupancy, perform both: remove the oldest entry
+  and insert the new byte.
+- At empty occupancy, accept the write, reject the read,
+  and set the sticky error flag.
+- A write-only operation at full is rejected and sets error.
+- A read-only operation at empty is rejected and sets error.
+

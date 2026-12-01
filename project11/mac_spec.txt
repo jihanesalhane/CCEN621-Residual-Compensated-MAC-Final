@@ -1,0 +1,87 @@
+PROJECT 11: RESIDUAL-COMPENSATED INT4 MAC
+CCEN 621/785 - GF180MCU
+
+1. PROFESSOR'S REQUIRED ARCHITECTURE
+- Signed INT4 multiply-accumulate.
+- Programmable truncation and rounding.
+- Saturation.
+- Signed residual register with feedback.
+- Compare against conventional INT4 MAC.
+
+2. OPERANDS
+- Operand A: signed 4-bit two's complement.
+- Operand B: signed 4-bit two's complement.
+- Range: -8 to +7.
+- Product: signed 8-bit.
+
+3. REQUIRED PARAMETER CONFIGURATIONS
+- Accumulator width: 16 and 24 bits.
+- Residual width: 4 and 8 bits.
+- Rounding modes:
+  00 = Truncate
+  01 = Round to nearest
+  10 = Stochastic rounding
+
+4. INITIAL IMPLEMENTATION CONVENTION
+- Quantization shift: 2 bits initially.
+- Shift remains configurable.
+- Quantize each product before accumulation.
+- Use signed arithmetic throughout.
+- Accumulator uses saturating arithmetic.
+
+5. RESIDUAL FEEDBACK EQUATIONS
+
+P[n] = signed(A[n]) * signed(B[n])
+
+X[n] = P[n] + R[n-1]
+
+Q[n] = Quantize(X[n], rounding_mode, SHIFT)
+
+R[n] = X[n] - Q[n]
+
+ACC[n] = Saturate(ACC[n-1] + Q[n])
+
+6. BASELINE COMPARISON
+- Conventional MAC uses identical operands.
+- Conventional MAC uses identical quantization.
+- Conventional MAC does not use residual feedback.
+- Compare both against full-precision accumulation.
+
+7. CONTROL
+- Active-low reset.
+- Execute operation.
+- Clear accumulator and residual.
+- Configure rounding mode.
+- Read accumulator and residual.
+- Busy, done, error and saturation status.
+
+8. VERIFICATION
+- Positive and negative operands.
+- INT4 minimum and maximum.
+- Zero operands.
+- Rounding tie cases.
+- Negative residual cases.
+- Repeated fractional products.
+- Accumulator overflow.
+- Saturation.
+- Reset during operation.
+- Full-precision numerical comparison.
+
+9. EVALUATION
+- Numerical bias.
+- Mean squared error.
+- Maximum absolute error.
+- Operational latency.
+- Synthesized cell area.
+- Switching activity.
+
+10. DOCUMENTATION
+- Record all engineering assumptions.
+- Test all required parameter configurations.
+- Preserve RTL, testbench, logs and waveforms.
+- Report baseline versus proposed architecture.
+
+NOTE:
+SHIFT=2 is our initial engineering choice,
+not a professor-prescribed value.
+All parameter sweep results must be documented.

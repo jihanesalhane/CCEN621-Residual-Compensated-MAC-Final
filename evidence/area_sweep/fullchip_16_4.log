@@ -1,0 +1,2543 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Running command `
+        read_verilog evidence/area_sweep/project_16_4.v
+        read_verilog src/mac_tt_wrapper.v
+        read_verilog src/mac_top.v
+        read_verilog src/mac_controller.v
+        read_verilog src/mac_datapath.v
+
+        synth -top tt_um_ccen621
+        dfflibmap -liberty /home/JIHANE/.ciel/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__tt_025C_3v30.lib
+        abc -liberty /home/JIHANE/.ciel/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__tt_025C_3v30.lib
+        clean
+        stat -liberty /home/JIHANE/.ciel/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__tt_025C_3v30.lib
+    ' --
+
+1. Executing Verilog-2005 frontend: evidence/area_sweep/project_16_4.v
+Parsing Verilog input from `evidence/area_sweep/project_16_4.v' to AST representation.
+Generating RTLIL representation for module `\tt_um_ccen621'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: src/mac_tt_wrapper.v
+Parsing Verilog input from `src/mac_tt_wrapper.v' to AST representation.
+Generating RTLIL representation for module `\mac_tt_wrapper'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: src/mac_top.v
+Parsing Verilog input from `src/mac_top.v' to AST representation.
+Generating RTLIL representation for module `\mac_top'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: src/mac_controller.v
+Parsing Verilog input from `src/mac_controller.v' to AST representation.
+Generating RTLIL representation for module `\mac_controller'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: src/mac_datapath.v
+Parsing Verilog input from `src/mac_datapath.v' to AST representation.
+Generating RTLIL representation for module `\mac_datapath'.
+Successfully finished Verilog frontend.
+
+6. Executing SYNTH pass.
+
+6.1. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1.1. Analyzing design hierarchy..
+Top module:  \tt_um_ccen621
+Used module:     \mac_tt_wrapper
+Used module:         \mac_top
+Used module:             \mac_datapath
+Used module:             \mac_controller
+Parameter \ACC_WIDTH = 16
+Parameter \RES_WIDTH = 4
+Parameter \SHIFT = 2
+
+6.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\mac_tt_wrapper'.
+Parameter \ACC_WIDTH = 16
+Parameter \RES_WIDTH = 4
+Parameter \SHIFT = 2
+Generating RTLIL representation for module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper'.
+Parameter \ACC_WIDTH = 16
+Parameter \RES_WIDTH = 8
+Parameter \SHIFT = 2
+
+6.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\mac_top'.
+Parameter \ACC_WIDTH = 16
+Parameter \RES_WIDTH = 8
+Parameter \SHIFT = 2
+Generating RTLIL representation for module `$paramod$8c85a78ab506eea434e29e631f607c6f3d293b3e\mac_top'.
+Parameter \ACC_WIDTH = 16
+Parameter \RES_WIDTH = 8
+Parameter \SHIFT = 2
+
+6.1.4. Executing AST frontend in derive mode using pre-parsed AST for module `\mac_datapath'.
+Parameter \ACC_WIDTH = 16
+Parameter \RES_WIDTH = 8
+Parameter \SHIFT = 2
+Generating RTLIL representation for module `$paramod$8c85a78ab506eea434e29e631f607c6f3d293b3e\mac_datapath'.
+
+6.1.5. Analyzing design hierarchy..
+Top module:  \tt_um_ccen621
+Used module:     $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper
+Used module:         \mac_top
+Used module:             $paramod$8c85a78ab506eea434e29e631f607c6f3d293b3e\mac_datapath
+Used module:             \mac_controller
+Parameter \ACC_WIDTH = 16
+Parameter \RES_WIDTH = 4
+Parameter \SHIFT = 2
+
+6.1.6. Executing AST frontend in derive mode using pre-parsed AST for module `\mac_top'.
+Parameter \ACC_WIDTH = 16
+Parameter \RES_WIDTH = 4
+Parameter \SHIFT = 2
+Generating RTLIL representation for module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top'.
+
+6.1.7. Analyzing design hierarchy..
+Top module:  \tt_um_ccen621
+Used module:     $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper
+Used module:         $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top
+Used module:             \mac_datapath
+Used module:             \mac_controller
+Parameter \ACC_WIDTH = 16
+Parameter \RES_WIDTH = 4
+Parameter \SHIFT = 2
+
+6.1.8. Executing AST frontend in derive mode using pre-parsed AST for module `\mac_datapath'.
+Parameter \ACC_WIDTH = 16
+Parameter \RES_WIDTH = 4
+Parameter \SHIFT = 2
+Generating RTLIL representation for module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath'.
+
+6.1.9. Analyzing design hierarchy..
+Top module:  \tt_um_ccen621
+Used module:     $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper
+Used module:         $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top
+Used module:             $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath
+Used module:             \mac_controller
+
+6.1.10. Analyzing design hierarchy..
+Top module:  \tt_um_ccen621
+Used module:     $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper
+Used module:         $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top
+Used module:             $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath
+Used module:             \mac_controller
+Removing unused module `$paramod$8c85a78ab506eea434e29e631f607c6f3d293b3e\mac_datapath'.
+Removing unused module `$paramod$8c85a78ab506eea434e29e631f607c6f3d293b3e\mac_top'.
+Removing unused module `\mac_datapath'.
+Removing unused module `\mac_top'.
+Removing unused module `\mac_tt_wrapper'.
+Removed 5 unused modules.
+
+6.2. Executing PROC pass (convert processes to netlists).
+
+6.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 10 switch rules as full_case in process $proc$src/mac_datapath.v:179$145 in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Marked 10 switch rules as full_case in process $proc$src/mac_datapath.v:67$115 in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Marked 2 switch rules as full_case in process $proc$src/mac_controller.v:83$17 in module mac_controller.
+Marked 6 switch rules as full_case in process $proc$src/mac_controller.v:40$16 in module mac_controller.
+Marked 1 switch rules as full_case in process $proc$src/mac_controller.v:32$14 in module mac_controller.
+Marked 5 switch rules as full_case in process $proc$src/mac_tt_wrapper.v:85$64 in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+Removed a total of 0 dead cases.
+
+6.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 5 redundant assignments.
+Promoted 20 assignments to connections.
+
+6.2.4. Executing PROC_INIT pass (extract init attributes).
+
+6.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:179$145'.
+Found async reset \rst_n in `\mac_controller.$proc$src/mac_controller.v:32$14'.
+Found async reset \rst_n in `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.$proc$src/mac_tt_wrapper.v:85$64'.
+
+6.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~34 debug messages>
+
+6.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:179$145'.
+     1/14: $0\saturated[0:0]
+     2/14: $0\done[0:0]
+     3/14: $0\residual_candidate_reg[17:0]
+     4/14: $0\baseline_quantized_reg[17:0]
+     5/14: $0\quantized_reg[17:0]
+     6/14: $0\lfsr[15:0]
+     7/14: $0\random_reg[15:0]
+     8/14: $0\mode_reg[1:0]
+     9/14: $0\product_reg[7:0]
+    10/14: $0\stage[1:0]
+    11/14: $0\error[0:0]
+    12/14: $0\baseline_accumulator[15:0]
+    13/14: $0\residual[3:0]
+    14/14: $0\accumulator[15:0]
+Creating decoders for process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:67$115'.
+     1/10: $1\baseline_quantized_comb[17:0]
+     2/10: $3\baseline_rounded[17:0]
+     3/10: $2\baseline_rounded[17:0]
+     4/10: $1\baseline_rounded[17:0]
+     5/10: $1\baseline_magnitude[17:0]
+     6/10: $1\quantized_comb[17:0]
+     7/10: $3\rounded[17:0]
+     8/10: $2\rounded[17:0]
+     9/10: $1\rounded[17:0]
+    10/10: $1\magnitude[17:0]
+Creating decoders for process `\mac_controller.$proc$src/mac_controller.v:83$17'.
+     1/7: $2\datapath_start[0:0]
+     2/7: $2\datapath_clear[0:0]
+     3/7: $1\datapath_clear[0:0]
+     4/7: $1\datapath_start[0:0]
+     5/7: $1\error[0:0]
+     6/7: $1\done[0:0]
+     7/7: $1\busy[0:0]
+Creating decoders for process `\mac_controller.$proc$src/mac_controller.v:40$16'.
+     1/6: $6\next_state[2:0]
+     2/6: $5\next_state[2:0]
+     3/6: $4\next_state[2:0]
+     4/6: $3\next_state[2:0]
+     5/6: $2\next_state[2:0]
+     6/6: $1\next_state[2:0]
+Creating decoders for process `\mac_controller.$proc$src/mac_controller.v:32$14'.
+     1/1: $0\state[2:0]
+Creating decoders for process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.$proc$src/mac_tt_wrapper.v:85$64'.
+     1/9: $0\clear_reg[0:0]
+     2/9: $0\request_reg[0:0]
+     3/9: $0\protocol_error[0:0]
+     4/9: $0\read_active[0:0]
+     5/9: $0\read_pending[0:0]
+     6/9: $0\read_data[7:0]
+     7/9: $0\rounding_mode[1:0]
+     8/9: $0\operand_b[3:0]
+     9/9: $0\operand_a[3:0]
+
+6.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\corrected' from process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:67$115'.
+No latch inferred for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\magnitude' from process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:67$115'.
+No latch inferred for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\quotient' from process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:67$115'.
+No latch inferred for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\remainder_value' from process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:67$115'.
+No latch inferred for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\rounded' from process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:67$115'.
+No latch inferred for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\quantized_comb' from process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:67$115'.
+No latch inferred for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\baseline_magnitude' from process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:67$115'.
+No latch inferred for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\baseline_quotient' from process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:67$115'.
+No latch inferred for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\baseline_remainder' from process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:67$115'.
+No latch inferred for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\baseline_rounded' from process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:67$115'.
+No latch inferred for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\baseline_quantized_comb' from process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:67$115'.
+No latch inferred for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\random_value' from process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:67$115'.
+No latch inferred for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\accumulator_sum' from process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:67$115'.
+No latch inferred for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\baseline_sum' from process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:67$115'.
+No latch inferred for signal `\mac_controller.\busy' from process `\mac_controller.$proc$src/mac_controller.v:83$17'.
+No latch inferred for signal `\mac_controller.\done' from process `\mac_controller.$proc$src/mac_controller.v:83$17'.
+No latch inferred for signal `\mac_controller.\error' from process `\mac_controller.$proc$src/mac_controller.v:83$17'.
+No latch inferred for signal `\mac_controller.\datapath_start' from process `\mac_controller.$proc$src/mac_controller.v:83$17'.
+No latch inferred for signal `\mac_controller.\datapath_clear' from process `\mac_controller.$proc$src/mac_controller.v:83$17'.
+No latch inferred for signal `\mac_controller.\next_state' from process `\mac_controller.$proc$src/mac_controller.v:40$16'.
+
+6.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\accumulator' using process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:179$145'.
+  created $adff cell `$procdff$548' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\residual' using process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:179$145'.
+  created $adff cell `$procdff$553' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\baseline_accumulator' using process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:179$145'.
+  created $adff cell `$procdff$558' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\done' using process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:179$145'.
+  created $adff cell `$procdff$563' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\saturated' using process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:179$145'.
+  created $adff cell `$procdff$568' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\error' using process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:179$145'.
+  created $adff cell `$procdff$573' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\stage' using process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:179$145'.
+  created $adff cell `$procdff$578' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\product_reg' using process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:179$145'.
+  created $adff cell `$procdff$583' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\mode_reg' using process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:179$145'.
+  created $adff cell `$procdff$588' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\random_reg' using process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:179$145'.
+  created $adff cell `$procdff$593' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\lfsr' using process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:179$145'.
+  created $adff cell `$procdff$598' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\quantized_reg' using process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:179$145'.
+  created $adff cell `$procdff$603' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\baseline_quantized_reg' using process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:179$145'.
+  created $adff cell `$procdff$608' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.\residual_candidate_reg' using process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:179$145'.
+  created $adff cell `$procdff$613' with positive edge clock and positive level reset.
+Creating register for signal `\mac_controller.\state' using process `\mac_controller.$proc$src/mac_controller.v:32$14'.
+  created $adff cell `$procdff$618' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.\operand_a' using process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.$proc$src/mac_tt_wrapper.v:85$64'.
+  created $adff cell `$procdff$623' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.\operand_b' using process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.$proc$src/mac_tt_wrapper.v:85$64'.
+  created $adff cell `$procdff$628' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.\rounding_mode' using process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.$proc$src/mac_tt_wrapper.v:85$64'.
+  created $adff cell `$procdff$633' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.\request_reg' using process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.$proc$src/mac_tt_wrapper.v:85$64'.
+  created $adff cell `$procdff$638' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.\clear_reg' using process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.$proc$src/mac_tt_wrapper.v:85$64'.
+  created $adff cell `$procdff$643' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.\read_data' using process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.$proc$src/mac_tt_wrapper.v:85$64'.
+  created $adff cell `$procdff$648' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.\read_pending' using process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.$proc$src/mac_tt_wrapper.v:85$64'.
+  created $adff cell `$procdff$653' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.\read_active' using process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.$proc$src/mac_tt_wrapper.v:85$64'.
+  created $adff cell `$procdff$658' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.\protocol_error' using process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.$proc$src/mac_tt_wrapper.v:85$64'.
+  created $adff cell `$procdff$663' with positive edge clock and positive level reset.
+
+6.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 10 empty switches in `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:179$145'.
+Removing empty process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:179$145'.
+Found and cleaned up 10 empty switches in `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:67$115'.
+Removing empty process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$proc$src/mac_datapath.v:67$115'.
+Found and cleaned up 2 empty switches in `\mac_controller.$proc$src/mac_controller.v:83$17'.
+Removing empty process `mac_controller.$proc$src/mac_controller.v:83$17'.
+Found and cleaned up 6 empty switches in `\mac_controller.$proc$src/mac_controller.v:40$16'.
+Removing empty process `mac_controller.$proc$src/mac_controller.v:40$16'.
+Removing empty process `mac_controller.$proc$src/mac_controller.v:32$14'.
+Found and cleaned up 6 empty switches in `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.$proc$src/mac_tt_wrapper.v:85$64'.
+Removing empty process `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.$proc$src/mac_tt_wrapper.v:85$64'.
+Cleaned up 34 empty switches.
+
+6.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+<suppressed ~43 debug messages>
+Optimizing module mac_controller.
+<suppressed ~5 debug messages>
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+<suppressed ~28 debug messages>
+Optimizing module tt_um_ccen621.
+
+6.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Optimizing module mac_controller.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+<suppressed ~2 debug messages>
+Optimizing module tt_um_ccen621.
+
+6.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+Finding unused cells or wires in module \mac_controller..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+Finding unused cells or wires in module \tt_um_ccen621..
+Removed 28 unused cells and 226 unused wires.
+<suppressed ~31 debug messages>
+
+6.5. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath...
+Checking module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top...
+Checking module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper...
+Checking module mac_controller...
+Checking module tt_um_ccen621...
+Found and reported 0 problems.
+
+6.6. Executing OPT pass (performing simple optimizations).
+
+6.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+Optimizing module mac_controller.
+Optimizing module tt_um_ccen621.
+
+6.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath'.
+<suppressed ~66 debug messages>
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper'.
+<suppressed ~30 debug messages>
+Finding identical cells in module `\mac_controller'.
+<suppressed ~39 debug messages>
+Finding identical cells in module `\tt_um_ccen621'.
+Removed a total of 45 cells.
+
+6.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$316.
+    dead port 2/2 on $mux $procmux$323.
+    dead port 2/2 on $mux $procmux$339.
+    dead port 2/2 on $mux $procmux$346.
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$478: \read_pending -> 1'0
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mac_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $procmux$362: { \clear 4'0000 } -> 5'00000
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$392.
+    dead port 2/2 on $mux $procmux$394.
+    dead port 1/2 on $mux $procmux$403.
+    dead port 2/2 on $mux $procmux$405.
+    dead port 2/2 on $mux $procmux$413.
+    dead port 2/2 on $mux $procmux$423.
+Running muxtree optimizer on module \tt_um_ccen621..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 10 multiplexer ports.
+<suppressed ~36 debug messages>
+
+6.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+    New ctrl vector for $pmux cell $procmux$454: { $procmux$447_CMP $procmux$460_CMP $auto$opt_reduce.cc:137:opt_pmux$665 $procmux$433_CMP }
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+  Optimizing cells in module \mac_controller.
+    New ctrl vector for $pmux cell $procmux$384: $auto$opt_reduce.cc:137:opt_pmux$667
+    New ctrl vector for $pmux cell $procmux$362: $auto$opt_reduce.cc:137:opt_pmux$669
+  Optimizing cells in module \mac_controller.
+  Optimizing cells in module \tt_um_ccen621.
+Performed a total of 4 changes.
+
+6.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper'.
+Finding identical cells in module `\mac_controller'.
+Finding identical cells in module `\tt_um_ccen621'.
+Removed a total of 0 cells.
+
+6.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+Finding unused cells or wires in module \mac_controller..
+Finding unused cells or wires in module \tt_um_ccen621..
+Removed 0 unused cells and 56 unused wires.
+<suppressed ~3 debug messages>
+
+6.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+Optimizing module mac_controller.
+Optimizing module tt_um_ccen621.
+
+6.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mac_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tt_um_ccen621..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~36 debug messages>
+
+6.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+  Optimizing cells in module \mac_controller.
+  Optimizing cells in module \tt_um_ccen621.
+Performed a total of 0 changes.
+
+6.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper'.
+Finding identical cells in module `\mac_controller'.
+Finding identical cells in module `\tt_um_ccen621'.
+Removed a total of 0 cells.
+
+6.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+Finding unused cells or wires in module \mac_controller..
+Finding unused cells or wires in module \tt_um_ccen621..
+
+6.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+Optimizing module mac_controller.
+Optimizing module tt_um_ccen621.
+
+6.6.16. Finished OPT passes. (There is nothing left to do.)
+
+6.7. Executing FSM pass (extract and optimize FSM).
+
+6.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.stage.
+Found FSM state register mac_controller.state.
+
+6.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\stage' from module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath'.
+  found $adff cell for state register: $procdff$578
+  root of input selection tree: $0\stage[1:0]
+  found reset state: 2'00 (from async reset)
+  found ctrl input: \clear
+  found ctrl input: $procmux$177_CMP
+  found ctrl input: $procmux$204_CMP
+  found state code: 2'10
+  found ctrl input: \start
+  found ctrl input: $eq$src/mac_datapath.v:227$147_Y
+  found state code: 2'01
+  found ctrl output: $procmux$177_CMP
+  found ctrl output: $procmux$164_CMP
+  found ctrl output: $procmux$204_CMP
+  ctrl inputs: { $eq$src/mac_datapath.v:227$147_Y \start \clear }
+  ctrl outputs: { $0\stage[1:0] $procmux$204_CMP $procmux$164_CMP $procmux$177_CMP }
+  transition:       2'00 3'-00 ->       2'00 5'00100
+  transition:       2'00 3'010 ->       2'01 5'01100
+  transition:       2'00 3'110 ->       2'00 5'00100
+  transition:       2'00 3'--1 ->       2'00 5'00100
+  transition:       2'10 3'--0 ->       2'00 5'00010
+  transition:       2'10 3'--1 ->       2'00 5'00010
+  transition:       2'01 3'--0 ->       2'10 5'10001
+  transition:       2'01 3'--1 ->       2'00 5'00001
+Extracting FSM `\state' from module `\mac_controller'.
+  found $adff cell for state register: $procdff$618
+  root of input selection tree: \next_state
+  found reset state: 3'000 (from async reset)
+  found ctrl input: \clear
+  found ctrl input: $procmux$363_CMP
+  found ctrl input: $procmux$365_CMP
+  found ctrl input: $procmux$366_CMP
+  found ctrl input: $procmux$367_CMP
+  found ctrl input: \datapath_error
+  found ctrl input: \datapath_done
+  found state code: 3'011
+  found state code: 3'100
+  found state code: 3'010
+  found ctrl input: \request
+  found state code: 3'001
+  found ctrl output: $procmux$363_CMP
+  found ctrl output: $procmux$364_CMP
+  found ctrl output: $procmux$365_CMP
+  found ctrl output: $procmux$366_CMP
+  found ctrl output: $procmux$367_CMP
+  ctrl inputs: { \datapath_error \datapath_done \clear \request }
+  ctrl outputs: { $procmux$367_CMP $procmux$366_CMP $procmux$365_CMP $procmux$364_CMP $procmux$363_CMP \next_state }
+  transition:      3'000 4'--00 ->      3'000 8'10000000
+  transition:      3'000 4'--01 ->      3'001 8'10000001
+  transition:      3'000 4'--1- ->      3'000 8'10000000
+  transition:      3'100 4'--0- ->      3'100 8'00001100
+  transition:      3'100 4'--1- ->      3'000 8'00001000
+  transition:      3'010 4'000- ->      3'010 8'00100010
+  transition:      3'010 4'010- ->      3'011 8'00100011
+  transition:      3'010 4'1-0- ->      3'100 8'00100100
+  transition:      3'010 4'--1- ->      3'000 8'00100000
+  transition:      3'001 4'--0- ->      3'010 8'01000010
+  transition:      3'001 4'--1- ->      3'000 8'01000000
+  transition:      3'011 4'--0- ->      3'000 8'00010000
+  transition:      3'011 4'--1- ->      3'000 8'00010000
+
+6.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\stage$670' from module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath'.
+  Merging pattern 3'--0 and 3'--1 from group (1 0 5'00010).
+  Merging pattern 3'--1 and 3'--0 from group (1 0 5'00010).
+Optimizing FSM `$fsm$\state$675' from module `\mac_controller'.
+  Merging pattern 4'--0- and 4'--1- from group (4 0 8'00010000).
+  Merging pattern 4'--1- and 4'--0- from group (4 0 8'00010000).
+
+6.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+Finding unused cells or wires in module \mac_controller..
+Finding unused cells or wires in module \tt_um_ccen621..
+Removed 19 unused cells and 19 unused wires.
+<suppressed ~21 debug messages>
+
+6.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\stage$670' from module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath'.
+  Removing unused output signal $0\stage[1:0] [0].
+  Removing unused output signal $0\stage[1:0] [1].
+Optimizing FSM `$fsm$\state$675' from module `\mac_controller'.
+  Removing unused output signal \next_state [0].
+  Removing unused output signal \next_state [1].
+  Removing unused output signal \next_state [2].
+
+6.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\stage$670' from module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> --1
+  10 -> -1-
+  01 -> 1--
+Recoding FSM `$fsm$\state$675' from module `\mac_controller' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  000 -> ----1
+  100 -> ---1-
+  010 -> --1--
+  001 -> -1---
+  011 -> 1----
+
+6.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\stage$670' from module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath':
+-------------------------------------
+
+  Information on FSM $fsm$\stage$670 (\stage):
+
+  Number of input signals:    3
+  Number of output signals:   3
+  Number of state bits:       3
+
+  Input signals:
+    0: \clear
+    1: \start
+    2: $eq$src/mac_datapath.v:227$147_Y
+
+  Output signals:
+    0: $procmux$177_CMP
+    1: $procmux$164_CMP
+    2: $procmux$204_CMP
+
+  State encoding:
+    0:      3'--1  <RESET STATE>
+    1:      3'-1-
+    2:      3'1--
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 3'-00   ->     0 3'100
+      1:     0 3'110   ->     0 3'100
+      2:     0 3'--1   ->     0 3'100
+      3:     0 3'010   ->     2 3'100
+      4:     1 3'---   ->     0 3'010
+      5:     2 3'--1   ->     0 3'001
+      6:     2 3'--0   ->     1 3'001
+
+-------------------------------------
+
+FSM `$fsm$\state$675' from module `mac_controller':
+-------------------------------------
+
+  Information on FSM $fsm$\state$675 (\state):
+
+  Number of input signals:    4
+  Number of output signals:   5
+  Number of state bits:       5
+
+  Input signals:
+    0: \request
+    1: \clear
+    2: \datapath_done
+    3: \datapath_error
+
+  Output signals:
+    0: $procmux$363_CMP
+    1: $procmux$364_CMP
+    2: $procmux$365_CMP
+    3: $procmux$366_CMP
+    4: $procmux$367_CMP
+
+  State encoding:
+    0:    5'----1  <RESET STATE>
+    1:    5'---1-
+    2:    5'--1--
+    3:    5'-1---
+    4:    5'1----
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 4'--00   ->     0 5'10000
+      1:     0 4'--1-   ->     0 5'10000
+      2:     0 4'--01   ->     3 5'10000
+      3:     1 4'--1-   ->     0 5'00001
+      4:     1 4'--0-   ->     1 5'00001
+      5:     2 4'--1-   ->     0 5'00100
+      6:     2 4'1-0-   ->     1 5'00100
+      7:     2 4'000-   ->     2 5'00100
+      8:     2 4'010-   ->     4 5'00100
+      9:     3 4'--1-   ->     0 5'01000
+     10:     3 4'--0-   ->     2 5'01000
+     11:     4 4'----   ->     0 5'00010
+
+-------------------------------------
+
+6.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\stage$670' from module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath'.
+Mapping FSM `$fsm$\state$675' from module `\mac_controller'.
+
+6.8. Executing OPT pass (performing simple optimizations).
+
+6.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+<suppressed ~3 debug messages>
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+Optimizing module mac_controller.
+<suppressed ~5 debug messages>
+Optimizing module tt_um_ccen621.
+
+6.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper'.
+Finding identical cells in module `\mac_controller'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\tt_um_ccen621'.
+Removed a total of 1 cells.
+
+6.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mac_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tt_um_ccen621..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+6.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+  Optimizing cells in module \mac_controller.
+  Optimizing cells in module \tt_um_ccen621.
+Performed a total of 0 changes.
+
+6.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper'.
+Finding identical cells in module `\mac_controller'.
+Finding identical cells in module `\tt_um_ccen621'.
+Removed a total of 0 cells.
+
+6.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$613 ($adff) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath (D = $sub$src/mac_datapath.v:263$153_Y, Q = \residual_candidate_reg).
+Adding EN signal on $procdff$608 ($adff) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath (D = \baseline_quantized_comb, Q = \baseline_quantized_reg).
+Adding EN signal on $procdff$603 ($adff) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath (D = \quantized_comb, Q = \quantized_reg).
+Adding EN signal on $procdff$598 ($adff) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath (D = { \lfsr [14:0] $xor$src/mac_datapath.v:244$152_Y }, Q = \lfsr).
+Adding EN signal on $procdff$593 ($adff) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath (D = { 14'00000000000000 \lfsr [1:0] }, Q = \random_reg).
+Adding EN signal on $procdff$588 ($adff) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath (D = \rounding_mode, Q = \mode_reg).
+Adding EN signal on $procdff$583 ($adff) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath (D = $mul$src/mac_datapath.v:234$148_Y, Q = \product_reg).
+Adding EN signal on $procdff$573 ($adff) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath (D = $0\error[0:0], Q = \error).
+Adding EN signal on $procdff$558 ($adff) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath (D = $0\baseline_accumulator[15:0], Q = \baseline_accumulator).
+Adding EN signal on $procdff$553 ($adff) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath (D = $0\residual[3:0], Q = \residual).
+Adding EN signal on $procdff$548 ($adff) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath (D = $0\accumulator[15:0], Q = \accumulator).
+Setting constant 0-bit at position 2 on $auto$ff.cc:266:slice$764 ($adffe) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Setting constant 0-bit at position 3 on $auto$ff.cc:266:slice$764 ($adffe) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Setting constant 0-bit at position 4 on $auto$ff.cc:266:slice$764 ($adffe) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Setting constant 0-bit at position 5 on $auto$ff.cc:266:slice$764 ($adffe) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Setting constant 0-bit at position 6 on $auto$ff.cc:266:slice$764 ($adffe) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Setting constant 0-bit at position 7 on $auto$ff.cc:266:slice$764 ($adffe) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Setting constant 0-bit at position 8 on $auto$ff.cc:266:slice$764 ($adffe) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Setting constant 0-bit at position 9 on $auto$ff.cc:266:slice$764 ($adffe) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Setting constant 0-bit at position 10 on $auto$ff.cc:266:slice$764 ($adffe) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Setting constant 0-bit at position 11 on $auto$ff.cc:266:slice$764 ($adffe) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Setting constant 0-bit at position 12 on $auto$ff.cc:266:slice$764 ($adffe) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Setting constant 0-bit at position 13 on $auto$ff.cc:266:slice$764 ($adffe) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Setting constant 0-bit at position 14 on $auto$ff.cc:266:slice$764 ($adffe) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Setting constant 0-bit at position 15 on $auto$ff.cc:266:slice$764 ($adffe) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Adding EN signal on $procdff$663 ($adff) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper (D = $procmux$454_Y, Q = \protocol_error).
+Adding EN signal on $procdff$658 ($adff) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper (D = $0\read_active[0:0], Q = \read_active).
+Adding EN signal on $procdff$648 ($adff) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper (D = $procmux$495_Y, Q = \read_data).
+Adding EN signal on $procdff$633 ($adff) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper (D = \ui_in [4:3], Q = \rounding_mode).
+Adding EN signal on $procdff$628 ($adff) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper (D = \uio_in [3:0], Q = \operand_b).
+Adding EN signal on $procdff$623 ($adff) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper (D = \uio_in [7:4], Q = \operand_a).
+
+6.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+Finding unused cells or wires in module \mac_controller..
+Finding unused cells or wires in module \tt_um_ccen621..
+Removed 36 unused cells and 53 unused wires.
+<suppressed ~40 debug messages>
+
+6.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+<suppressed ~4 debug messages>
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+<suppressed ~2 debug messages>
+Optimizing module mac_controller.
+Optimizing module tt_um_ccen621.
+
+6.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mac_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tt_um_ccen621..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+6.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+  Optimizing cells in module \mac_controller.
+  Optimizing cells in module \tt_um_ccen621.
+Performed a total of 0 changes.
+
+6.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath'.
+<suppressed ~51 debug messages>
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\mac_controller'.
+Finding identical cells in module `\tt_um_ccen621'.
+Removed a total of 18 cells.
+
+6.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+Finding unused cells or wires in module \mac_controller..
+Finding unused cells or wires in module \tt_um_ccen621..
+Removed 0 unused cells and 18 unused wires.
+<suppressed ~2 debug messages>
+
+6.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+Optimizing module mac_controller.
+Optimizing module tt_um_ccen621.
+
+6.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mac_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tt_um_ccen621..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+6.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+  Optimizing cells in module \mac_controller.
+  Optimizing cells in module \tt_um_ccen621.
+Performed a total of 0 changes.
+
+6.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper'.
+Finding identical cells in module `\mac_controller'.
+Finding identical cells in module `\tt_um_ccen621'.
+Removed a total of 0 cells.
+
+6.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+Finding unused cells or wires in module \mac_controller..
+Finding unused cells or wires in module \tt_um_ccen621..
+
+6.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+Optimizing module mac_controller.
+Optimizing module tt_um_ccen621.
+
+6.8.23. Finished OPT passes. (There is nothing left to do.)
+
+6.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 2 bits (of 18) from mux cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$procmux$326 ($pmux).
+Removed top 1 bits (of 2) from port B of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$procmux$324_CMP0 ($eq).
+Removed top 2 bits (of 18) from mux cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$procmux$321 ($mux).
+Removed top 2 bits (of 18) from mux cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$procmux$314 ($mux).
+Converting cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$add$src/mac_datapath.v:71$116 ($add) from unsigned to signed.
+Removed top 10 bits (of 18) from port A of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$add$src/mac_datapath.v:71$116 ($add).
+Removed top 14 bits (of 18) from port B of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$add$src/mac_datapath.v:71$116 ($add).
+Removed top 9 bits (of 18) from port Y of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$add$src/mac_datapath.v:71$116 ($add).
+Removed top 9 bits (of 18) from port A of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$neg$src/mac_datapath.v:74$118 ($neg).
+Removed top 30 bits (of 32) from port B of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$ge$src/mac_datapath.v:96$122 ($ge).
+Removed top 16 bits (of 18) from port A of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$lt$src/mac_datapath.v:102$124 ($lt).
+Removed top 2 bits (of 18) from port A of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$add$src/mac_datapath.v:103$125 ($add).
+Removed top 1 bits (of 18) from port Y of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$add$src/mac_datapath.v:103$125 ($add).
+Removed top 9 bits (of 18) from port A of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$lt$src/mac_datapath.v:112$126 ($lt).
+Removed top 31 bits (of 32) from port B of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$lt$src/mac_datapath.v:112$126 ($lt).
+Removed top 24 bits (of 32) from port A of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$lt$src/mac_datapath.v:125$130 ($lt).
+Removed top 31 bits (of 32) from port B of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$lt$src/mac_datapath.v:125$130 ($lt).
+Removed top 10 bits (of 18) from port A of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$neg$src/mac_datapath.v:126$131 ($neg).
+Removed top 30 bits (of 32) from port B of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$ge$src/mac_datapath.v:146$135 ($ge).
+Removed top 2 bits (of 18) from port A of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$add$src/mac_datapath.v:147$136 ($add).
+Removed top 2 bits (of 18) from port Y of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$add$src/mac_datapath.v:147$136 ($add).
+Removed top 16 bits (of 18) from port A of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$lt$src/mac_datapath.v:151$137 ($lt).
+Removed top 2 bits (of 18) from port A of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$add$src/mac_datapath.v:170$143 ($add).
+Removed top 2 bits (of 18) from port A of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$add$src/mac_datapath.v:173$144 ($add).
+Converting cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$mul$src/mac_datapath.v:234$148 ($mul) from unsigned to signed.
+Removed top 4 bits (of 8) from port A of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$mul$src/mac_datapath.v:234$148 ($mul).
+Removed top 4 bits (of 8) from port B of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$mul$src/mac_datapath.v:234$148 ($mul).
+Removed top 9 bits (of 18) from port A of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$sub$src/mac_datapath.v:263$153 ($sub).
+Removed top 1 bits (of 18) from mux cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$procmux$344 ($mux).
+Removed top 2 bits (of 18) from mux cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$procmux$349 ($pmux).
+Removed top 1 bits (of 3) from port B of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$auto$fsm_map.cc:77:implement_pattern_cache$702 ($eq).
+Removed top 2 bits (of 18) from mux cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$procmux$337 ($mux).
+Removed top 1 bits (of 17) from mux cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$procmux$344 ($mux).
+Removed top 1 bits (of 17) from port Y of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$add$src/mac_datapath.v:103$125 ($add).
+Removed top 2 bits (of 18) from wire $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$2\baseline_rounded[17:0].
+Removed top 2 bits (of 18) from wire $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$2\rounded[17:0].
+Removed top 2 bits (of 18) from wire $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$3\baseline_rounded[17:0].
+Removed top 2 bits (of 18) from wire $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$3\rounded[17:0].
+Removed top 2 bits (of 18) from wire $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$add$src/mac_datapath.v:103$125_Y.
+Removed top 2 bits (of 18) from wire $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.$add$src/mac_datapath.v:147$136_Y.
+Removed top 2 bits (of 18) from wire $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.baseline_quotient.
+Removed top 2 bits (of 18) from wire $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.baseline_rounded.
+Removed top 2 bits (of 18) from wire $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.quotient.
+Removed top 14 bits (of 16) from wire $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.random_reg.
+Removed top 2 bits (of 18) from wire $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.rounded.
+Removed top 30 bits (of 32) from port B of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.$lt$src/mac_tt_wrapper.v:140$69 ($lt).
+Removed top 27 bits (of 32) from port B of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.$shr$src/mac_tt_wrapper.v:142$71 ($shr).
+Removed top 8 bits (of 16) from port Y of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.$shr$src/mac_tt_wrapper.v:142$71 ($shr).
+Removed top 1 bits (of 3) from port B of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.$auto$opt_dff.cc:195:make_patterns_logic$811 ($ne).
+Removed top 1 bits (of 3) from port B of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.$procmux$447_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.$procmux$460_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.$procmux$465_CMP0 ($eq).
+Removed top 8 bits (of 16) from wire $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.$shr$src/mac_tt_wrapper.v:142$71_Y.
+Removed top 1 bits (of 3) from port B of cell mac_controller.$auto$fsm_map.cc:77:implement_pattern_cache$739 ($eq).
+Removed top 1 bits (of 2) from port B of cell mac_controller.$auto$fsm_map.cc:77:implement_pattern_cache$735 ($eq).
+
+6.10. Executing PEEPOPT pass (run peephole optimizers).
+
+6.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+Finding unused cells or wires in module \mac_controller..
+Finding unused cells or wires in module \tt_um_ccen621..
+Removed 0 unused cells and 12 unused wires.
+<suppressed ~2 debug messages>
+
+6.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath:
+  creating $macc model for $add$src/mac_datapath.v:103$125 ($add).
+  creating $macc model for $add$src/mac_datapath.v:147$136 ($add).
+  creating $macc model for $add$src/mac_datapath.v:170$143 ($add).
+  creating $macc model for $add$src/mac_datapath.v:173$144 ($add).
+  creating $macc model for $add$src/mac_datapath.v:71$116 ($add).
+  creating $macc model for $mul$src/mac_datapath.v:234$148 ($mul).
+  creating $macc model for $neg$src/mac_datapath.v:113$128 ($neg).
+  creating $macc model for $neg$src/mac_datapath.v:126$131 ($neg).
+  creating $macc model for $neg$src/mac_datapath.v:163$141 ($neg).
+  creating $macc model for $neg$src/mac_datapath.v:74$118 ($neg).
+  creating $macc model for $sub$src/mac_datapath.v:134$134 ($sub).
+  creating $macc model for $sub$src/mac_datapath.v:263$153 ($sub).
+  creating $macc model for $sub$src/mac_datapath.v:81$121 ($sub).
+  creating $alu model for $macc $sub$src/mac_datapath.v:81$121.
+  creating $alu model for $macc $sub$src/mac_datapath.v:263$153.
+  creating $alu model for $macc $sub$src/mac_datapath.v:134$134.
+  creating $alu model for $macc $neg$src/mac_datapath.v:163$141.
+  creating $alu model for $macc $neg$src/mac_datapath.v:113$128.
+  creating $alu model for $macc $add$src/mac_datapath.v:71$116.
+  creating $alu model for $macc $add$src/mac_datapath.v:173$144.
+  creating $alu model for $macc $add$src/mac_datapath.v:170$143.
+  creating $alu model for $macc $add$src/mac_datapath.v:147$136.
+  creating $alu model for $macc $add$src/mac_datapath.v:103$125.
+  creating $macc cell for $mul$src/mac_datapath.v:234$148: $auto$alumacc.cc:365:replace_macc$840
+  creating $macc cell for $neg$src/mac_datapath.v:126$131: $auto$alumacc.cc:365:replace_macc$841
+  creating $macc cell for $neg$src/mac_datapath.v:74$118: $auto$alumacc.cc:365:replace_macc$842
+  creating $alu model for $ge$src/mac_datapath.v:146$135 ($ge): new $alu
+  creating $alu model for $ge$src/mac_datapath.v:96$122 ($ge): new $alu
+  creating $alu model for $lt$src/mac_datapath.v:102$124 ($lt): new $alu
+  creating $alu model for $lt$src/mac_datapath.v:112$126 ($lt): new $alu
+  creating $alu model for $lt$src/mac_datapath.v:125$130 ($lt): new $alu
+  creating $alu model for $lt$src/mac_datapath.v:151$137 ($lt): new $alu
+  creating $alu cell for $lt$src/mac_datapath.v:151$137: $auto$alumacc.cc:495:replace_alu$849
+  creating $alu cell for $lt$src/mac_datapath.v:125$130: $auto$alumacc.cc:495:replace_alu$854
+  creating $alu cell for $lt$src/mac_datapath.v:112$126: $auto$alumacc.cc:495:replace_alu$861
+  creating $alu cell for $lt$src/mac_datapath.v:102$124: $auto$alumacc.cc:495:replace_alu$868
+  creating $alu cell for $ge$src/mac_datapath.v:96$122: $auto$alumacc.cc:495:replace_alu$873
+  creating $alu cell for $ge$src/mac_datapath.v:146$135: $auto$alumacc.cc:495:replace_alu$886
+  creating $alu cell for $add$src/mac_datapath.v:103$125: $auto$alumacc.cc:495:replace_alu$899
+  creating $alu cell for $add$src/mac_datapath.v:147$136: $auto$alumacc.cc:495:replace_alu$902
+  creating $alu cell for $add$src/mac_datapath.v:170$143: $auto$alumacc.cc:495:replace_alu$905
+  creating $alu cell for $add$src/mac_datapath.v:173$144: $auto$alumacc.cc:495:replace_alu$908
+  creating $alu cell for $add$src/mac_datapath.v:71$116: $auto$alumacc.cc:495:replace_alu$911
+  creating $alu cell for $neg$src/mac_datapath.v:113$128: $auto$alumacc.cc:495:replace_alu$914
+  creating $alu cell for $neg$src/mac_datapath.v:163$141: $auto$alumacc.cc:495:replace_alu$917
+  creating $alu cell for $sub$src/mac_datapath.v:134$134: $auto$alumacc.cc:495:replace_alu$920
+  creating $alu cell for $sub$src/mac_datapath.v:263$153: $auto$alumacc.cc:495:replace_alu$923
+  creating $alu cell for $sub$src/mac_datapath.v:81$121: $auto$alumacc.cc:495:replace_alu$926
+  created 16 $alu and 3 $macc cells.
+Extracting $alu and $macc cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper:
+  creating $alu model for $lt$src/mac_tt_wrapper.v:140$69 ($lt): new $alu
+  creating $alu cell for $lt$src/mac_tt_wrapper.v:140$69: $auto$alumacc.cc:495:replace_alu$930
+  created 1 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module mac_controller:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module tt_um_ccen621:
+  created 0 $alu and 0 $macc cells.
+
+6.13. Executing SHARE pass (SAT-based resource sharing).
+
+6.14. Executing OPT pass (performing simple optimizations).
+
+6.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+<suppressed ~8 debug messages>
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+<suppressed ~3 debug messages>
+Optimizing module mac_controller.
+Optimizing module tt_um_ccen621.
+
+6.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper'.
+Finding identical cells in module `\mac_controller'.
+Finding identical cells in module `\tt_um_ccen621'.
+Removed a total of 0 cells.
+
+6.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mac_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tt_um_ccen621..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+6.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+  Optimizing cells in module \mac_controller.
+  Optimizing cells in module \tt_um_ccen621.
+Performed a total of 0 changes.
+
+6.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper'.
+Finding identical cells in module `\mac_controller'.
+Finding identical cells in module `\tt_um_ccen621'.
+Removed a total of 0 cells.
+
+6.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+Finding unused cells or wires in module \mac_controller..
+Finding unused cells or wires in module \tt_um_ccen621..
+Removed 4 unused cells and 21 unused wires.
+<suppressed ~8 debug messages>
+
+6.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+Optimizing module mac_controller.
+Optimizing module tt_um_ccen621.
+
+6.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$330: { \product_reg [7] \product_reg [7] \product_reg [7] \product_reg [7] \product_reg [7] \product_reg [7] \product_reg [7] \product_reg [7] \product_reg [7] \product_reg [7] \product_reg } -> { 11'00000000000 \product_reg [6:0] }
+      Replacing known input bits on port A of cell $procmux$353: { \corrected [17] \corrected [17] \corrected [17] \corrected [17] \corrected [17] \corrected [17] \corrected [17] \corrected [17] \corrected [17] \corrected [17] \corrected [7:0] } -> { 10'0000000000 \corrected [7:0] }
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mac_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tt_um_ccen621..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+6.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+  Optimizing cells in module \mac_controller.
+  Optimizing cells in module \tt_um_ccen621.
+Performed a total of 0 changes.
+
+6.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper'.
+Finding identical cells in module `\mac_controller'.
+Finding identical cells in module `\tt_um_ccen621'.
+Removed a total of 0 cells.
+
+6.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+Finding unused cells or wires in module \mac_controller..
+Finding unused cells or wires in module \tt_um_ccen621..
+
+6.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+Optimizing module mac_controller.
+Optimizing module tt_um_ccen621.
+
+6.14.16. Finished OPT passes. (There is nothing left to do.)
+
+6.15. Executing MEMORY pass.
+
+6.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+6.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+6.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+6.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+6.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+6.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+Finding unused cells or wires in module \mac_controller..
+Finding unused cells or wires in module \tt_um_ccen621..
+
+6.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+6.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+6.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+Finding unused cells or wires in module \mac_controller..
+Finding unused cells or wires in module \tt_um_ccen621..
+
+6.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+6.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+Finding unused cells or wires in module \mac_controller..
+Finding unused cells or wires in module \tt_um_ccen621..
+
+6.17. Executing OPT pass (performing simple optimizations).
+
+6.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+<suppressed ~13 debug messages>
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+<suppressed ~18 debug messages>
+Optimizing module mac_controller.
+<suppressed ~6 debug messages>
+Optimizing module tt_um_ccen621.
+
+6.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\mac_controller'.
+Finding identical cells in module `\tt_um_ccen621'.
+Removed a total of 3 cells.
+
+6.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+Finding unused cells or wires in module \mac_controller..
+Finding unused cells or wires in module \tt_um_ccen621..
+Removed 3 unused cells and 22 unused wires.
+<suppressed ~6 debug messages>
+
+6.17.5. Finished fast OPT passes.
+
+6.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+6.19. Executing OPT pass (performing simple optimizations).
+
+6.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+<suppressed ~1 debug messages>
+Optimizing module mac_controller.
+Optimizing module tt_um_ccen621.
+
+6.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper'.
+Finding identical cells in module `\mac_controller'.
+Finding identical cells in module `\tt_um_ccen621'.
+Removed a total of 0 cells.
+
+6.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mac_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tt_um_ccen621..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~18 debug messages>
+
+6.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+    Consolidated identical input bits for $mux cell $procmux$275:
+      Old ports: A=16'0111111111111111, B=16'1000000000000000, Y=$procmux$275_Y
+      New ports: A=2'01, B=2'10, Y={ $procmux$275_Y [15] $procmux$275_Y [0] }
+      New connections: $procmux$275_Y [14:1] = { $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] $procmux$275_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$287:
+      Old ports: A=4'0111, B=4'1000, Y=$procmux$287_Y
+      New ports: A=2'01, B=2'10, Y={ $procmux$287_Y [3] $procmux$287_Y [0] }
+      New connections: $procmux$287_Y [2:1] = { $procmux$287_Y [0] $procmux$287_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$299:
+      Old ports: A=16'0111111111111111, B=16'1000000000000000, Y=$procmux$299_Y
+      New ports: A=2'01, B=2'10, Y={ $procmux$299_Y [15] $procmux$299_Y [0] }
+      New connections: $procmux$299_Y [14:1] = { $procmux$299_Y [0] $procmux$299_Y [0] $procmux$299_Y [0] $procmux$299_Y [0] $procmux$299_Y [0] $procmux$299_Y [0] $procmux$299_Y [0] $procmux$299_Y [0] $procmux$299_Y [0] $procmux$299_Y [0] $procmux$299_Y [0] $procmux$299_Y [0] $procmux$299_Y [0] $procmux$299_Y [0] }
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+    New ctrl vector for $pmux cell $procmux$454: { $procmux$447_CMP $procmux$432_Y }
+    Consolidated identical input bits for $mux cell $ternary$src/mac_tt_wrapper.v:61$62:
+      Old ports: A=8'00000000, B=8'11111111, Y=\uio_oe
+      New ports: A=1'0, B=1'1, Y=\uio_oe [0]
+      New connections: \uio_oe [7:1] = { \uio_oe [0] \uio_oe [0] \uio_oe [0] \uio_oe [0] \uio_oe [0] \uio_oe [0] \uio_oe [0] }
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+  Optimizing cells in module \mac_controller.
+  Optimizing cells in module \tt_um_ccen621.
+Performed a total of 5 changes.
+
+6.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper'.
+Finding identical cells in module `\mac_controller'.
+Finding identical cells in module `\tt_um_ccen621'.
+Removed a total of 0 cells.
+
+6.19.6. Executing OPT_SHARE pass.
+
+6.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+Finding unused cells or wires in module \mac_controller..
+Finding unused cells or wires in module \tt_um_ccen621..
+
+6.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+<suppressed ~1 debug messages>
+Optimizing module mac_controller.
+Optimizing module tt_um_ccen621.
+
+6.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mac_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tt_um_ccen621..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~17 debug messages>
+
+6.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+  Optimizing cells in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+  Optimizing cells in module \mac_controller.
+  Optimizing cells in module \tt_um_ccen621.
+Performed a total of 0 changes.
+
+6.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper'.
+Finding identical cells in module `\mac_controller'.
+Finding identical cells in module `\tt_um_ccen621'.
+Removed a total of 0 cells.
+
+6.19.14. Executing OPT_SHARE pass.
+
+6.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+Finding unused cells or wires in module \mac_controller..
+Finding unused cells or wires in module \tt_um_ccen621..
+
+6.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+Optimizing module mac_controller.
+Optimizing module tt_um_ccen621.
+
+6.19.18. Finished OPT passes. (There is nothing left to do.)
+
+6.20. Executing TECHMAP pass (map to technology primitives).
+
+6.20.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+6.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$constmap:9326b1ab3e8e028aceb4be78ea4fb5e8be52e9df$paramod$ba5abce8e6c738048c3e1cc7045e8fc69975c681\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
+Using template $paramod$fc972a7a46956c1788f3cb5257b53c8f1df2d0cc\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \operand_a * \operand_b (4x4 bits, signed)
+Using template $paramod$0d149ffe75563ef6fcc1a3dddc59d00af28651a7\_90_pmux for cells of type $pmux.
+Using template $paramod$ed95cfcd37aee1751c0f74c4b30bd6cd633f8dd5\_90_alu for cells of type $alu.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
+Using template $paramod$b52bd7d9c9f7528eea96dbf9fa48ed18ac637bc8\_90_alu for cells of type $alu.
+Using template $paramod$2af30114e9bd4ccb04dad757b3f0a8f6bf0615b0\_90_alu for cells of type $alu.
+Using template $paramod$e41dcc6079838fa57cba4d24d4d692a27a243300\_90_alu for cells of type $alu.
+  sub { \corrected [17] \corrected [7:0] } (9 bits, signed)
+Using template $paramod$80a7a0c3ea93079e536e87fa49abedca7da50a36\_90_alu for cells of type $alu.
+Using template $paramod$e2d65cc8e38fe482b64548fc6020919df8732372\_90_alu for cells of type $alu.
+Using template $paramod$c03664515da53280e2d50729ff6f8bcadc230d24\_90_alu for cells of type $alu.
+  sub \product_reg (8 bits, signed)
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010010 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010001 for cells of type $lcu.
+Using template $paramod$12350b8c8422a70d10b7db4eaae1202a7148b784\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001001 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2853 debug messages>
+
+6.21. Executing OPT pass (performing simple optimizations).
+
+6.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+<suppressed ~1362 debug messages>
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+<suppressed ~44 debug messages>
+Optimizing module mac_controller.
+<suppressed ~7 debug messages>
+Optimizing module tt_um_ccen621.
+
+6.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath'.
+<suppressed ~534 debug messages>
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper'.
+<suppressed ~33 debug messages>
+Finding identical cells in module `\mac_controller'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\tt_um_ccen621'.
+Removed a total of 190 cells.
+
+6.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$2223 ($_DFFE_PN0P_) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+
+6.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+Finding unused cells or wires in module \mac_controller..
+Finding unused cells or wires in module \tt_um_ccen621..
+Removed 228 unused cells and 1270 unused wires.
+<suppressed ~231 debug messages>
+
+6.21.5. Rerunning OPT passes. (Removed registers in this run.)
+
+6.21.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+<suppressed ~30 debug messages>
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+Optimizing module mac_controller.
+Optimizing module tt_um_ccen621.
+
+6.21.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath'.
+<suppressed ~192 debug messages>
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper'.
+Finding identical cells in module `\mac_controller'.
+Finding identical cells in module `\tt_um_ccen621'.
+Removed a total of 64 cells.
+
+6.21.8. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:266:slice$2162 ($_DFFE_PN0P_) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath (D = $0\baseline_accumulator[15:0] [1], Q = \baseline_accumulator [1]).
+Adding EN signal on $auto$ff.cc:266:slice$2161 ($_DFFE_PN0P_) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath (D = $0\baseline_accumulator[15:0] [0], Q = \baseline_accumulator [0]).
+Adding EN signal on $auto$ff.cc:266:slice$2139 ($_DFFE_PN0P_) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath (D = $0\accumulator[15:0] [0], Q = \accumulator [0]).
+Adding EN signal on $auto$ff.cc:266:slice$2140 ($_DFFE_PN0P_) from module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath (D = $0\accumulator[15:0] [1], Q = \accumulator [1]).
+
+6.21.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+Finding unused cells or wires in module \mac_controller..
+Finding unused cells or wires in module \tt_um_ccen621..
+Removed 2 unused cells and 28 unused wires.
+<suppressed ~3 debug messages>
+
+6.21.10. Rerunning OPT passes. (Removed registers in this run.)
+
+6.21.11. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+<suppressed ~12 debug messages>
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+Optimizing module mac_controller.
+Optimizing module tt_um_ccen621.
+
+6.21.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath'.
+<suppressed ~42 debug messages>
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper'.
+Finding identical cells in module `\mac_controller'.
+Finding identical cells in module `\tt_um_ccen621'.
+Removed a total of 14 cells.
+
+6.21.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.21.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+Finding unused cells or wires in module \mac_controller..
+Finding unused cells or wires in module \tt_um_ccen621..
+Removed 0 unused cells and 12 unused wires.
+<suppressed ~1 debug messages>
+
+6.21.15. Finished fast OPT passes.
+
+6.22. Executing ABC pass (technology mapping using ABC).
+
+6.22.1. Extracting gate netlist of module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath' to `<abc-temp-dir>/input.blif'..
+Replacing 2 occurrences of constant undef bits with constant zero bits
+Extracted 1400 gates and 1515 wires to a netlist network with 113 inputs and 104 outputs.
+
+6.22.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       33
+ABC RESULTS:            ANDNOT cells:      344
+ABC RESULTS:               MUX cells:      172
+ABC RESULTS:              NAND cells:       53
+ABC RESULTS:               NOR cells:       72
+ABC RESULTS:               NOT cells:       81
+ABC RESULTS:                OR cells:       91
+ABC RESULTS:             ORNOT cells:       30
+ABC RESULTS:              XNOR cells:       77
+ABC RESULTS:               XOR cells:      154
+ABC RESULTS:        internal signals:     1298
+ABC RESULTS:           input signals:      113
+ABC RESULTS:          output signals:      104
+Removing temp directory.
+
+6.22.2. Extracting gate netlist of module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top' to `<abc-temp-dir>/input.blif'..
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+6.22.3. Extracting gate netlist of module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper' to `<abc-temp-dir>/input.blif'..
+Extracted 84 gates and 127 wires to a netlist network with 41 inputs and 28 outputs.
+
+6.22.3.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.3.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       11
+ABC RESULTS:            ANDNOT cells:       18
+ABC RESULTS:               MUX cells:       19
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        4
+ABC RESULTS:                OR cells:       10
+ABC RESULTS:             ORNOT cells:        5
+ABC RESULTS:        internal signals:       58
+ABC RESULTS:           input signals:       41
+ABC RESULTS:          output signals:       28
+Removing temp directory.
+
+6.22.4. Extracting gate netlist of module `\mac_controller' to `<abc-temp-dir>/input.blif'..
+Extracted 34 gates and 44 wires to a netlist network with 9 inputs and 8 outputs.
+
+6.22.4.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.4.2. Re-integrating ABC results.
+ABC RESULTS:            ANDNOT cells:        8
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:       11
+ABC RESULTS:             ORNOT cells:        3
+ABC RESULTS:        internal signals:       27
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:        8
+Removing temp directory.
+
+6.22.5. Extracting gate netlist of module `\tt_um_ccen621' to `<abc-temp-dir>/input.blif'..
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+6.23. Executing OPT pass (performing simple optimizations).
+
+6.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath.
+<suppressed ~47 debug messages>
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top.
+Optimizing module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper.
+Optimizing module mac_controller.
+Optimizing module tt_um_ccen621.
+
+6.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath'.
+<suppressed ~99 debug messages>
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top'.
+Finding identical cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper'.
+Finding identical cells in module `\mac_controller'.
+Finding identical cells in module `\tt_um_ccen621'.
+Removed a total of 33 cells.
+
+6.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top..
+Finding unused cells or wires in module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper..
+Finding unused cells or wires in module \mac_controller..
+Finding unused cells or wires in module \tt_um_ccen621..
+Removed 2 unused cells and 815 unused wires.
+<suppressed ~5 debug messages>
+
+6.23.5. Finished fast OPT passes.
+
+6.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `tt_um_ccen621'. Setting top module to tt_um_ccen621.
+
+6.24.1. Analyzing design hierarchy..
+Top module:  \tt_um_ccen621
+Used module:     $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper
+Used module:         $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top
+Used module:             \mac_controller
+Used module:             $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath
+
+6.24.2. Analyzing design hierarchy..
+Top module:  \tt_um_ccen621
+Used module:     $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper
+Used module:         $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top
+Used module:             \mac_controller
+Used module:             $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath
+Removed 0 unused modules.
+
+6.25. Printing statistics.
+
+=== $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath ===
+
+   Number of wires:               1025
+   Number of wire bits:           1464
+   Number of public wires:          35
+   Number of public wire bits:     382
+   Number of ports:                 13
+   Number of port bits:             53
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1188
+     $_ANDNOT_                     335
+     $_AND_                         33
+     $_DFFE_PN0P_                  103
+     $_DFFE_PN1P_                    8
+     $_DFF_PN0_                      4
+     $_DFF_PN1_                      1
+     $_MUX_                        164
+     $_NAND_                        53
+     $_NOR_                         70
+     $_NOT_                         74
+     $_ORNOT_                       28
+     $_OR_                          85
+     $_XNOR_                        77
+     $_XOR_                        153
+
+=== $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top ===
+
+   Number of wires:                 18
+   Number of wire bits:             58
+   Number of public wires:          18
+   Number of public wire bits:      58
+   Number of ports:                 14
+   Number of port bits:             54
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath      1
+     mac_controller                  1
+
+=== $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper ===
+
+   Number of wires:                 88
+   Number of wire bits:            173
+   Number of public wires:          29
+   Number of public wire bits:     114
+   Number of ports:                  8
+   Number of port bits:             43
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 93
+     $_ANDNOT_                      18
+     $_AND_                         11
+     $_DFFE_PN0P_                   20
+     $_DFF_PN0_                      3
+     $_MUX_                         19
+     $_NAND_                         1
+     $_NOR_                          1
+     $_NOT_                          4
+     $_ORNOT_                        5
+     $_OR_                          10
+     $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top      1
+
+=== mac_controller ===
+
+   Number of wires:                 32
+   Number of wire bits:             36
+   Number of public wires:          12
+   Number of public wire bits:      16
+   Number of ports:                 11
+   Number of port bits:             11
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 28
+     $_ANDNOT_                       8
+     $_DFF_PN0_                      4
+     $_DFF_PN1_                      1
+     $_NOR_                          1
+     $_ORNOT_                        3
+     $_OR_                          11
+
+=== tt_um_ccen621 ===
+
+   Number of wires:                  8
+   Number of wire bits:             43
+   Number of public wires:           8
+   Number of public wire bits:      43
+   Number of ports:                  8
+   Number of port bits:             43
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper      1
+
+=== design hierarchy ===
+
+   tt_um_ccen621                     1
+     $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper      1
+       $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top      1
+         $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath      1
+         mac_controller              1
+
+   Number of wires:               1171
+   Number of wire bits:           1774
+   Number of public wires:         102
+   Number of public wire bits:     613
+   Number of ports:                 54
+   Number of port bits:            204
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1308
+     $_ANDNOT_                     361
+     $_AND_                         44
+     $_DFFE_PN0P_                  123
+     $_DFFE_PN1P_                    8
+     $_DFF_PN0_                     11
+     $_DFF_PN1_                      2
+     $_MUX_                        183
+     $_NAND_                        54
+     $_NOR_                         72
+     $_NOT_                         78
+     $_ORNOT_                       36
+     $_OR_                         106
+     $_XNOR_                        77
+     $_XOR_                        153
+
+6.26. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath...
+Checking module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top...
+Checking module $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper...
+Checking module mac_controller...
+Checking module tt_um_ccen621...
+Found and reported 0 problems.
+
+7. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell gf180mcu_fd_sc_mcu7t5v0__dffnq_1 (noninv, pins=3, area=65.86) is a direct match for cell type $_DFF_N_.
+  cell gf180mcu_fd_sc_mcu7t5v0__dffq_1 (noninv, pins=3, area=63.66) is a direct match for cell type $_DFF_P_.
+  cell gf180mcu_fd_sc_mcu7t5v0__dffnrnq_1 (noninv, pins=4, area=74.64) is a direct match for cell type $_DFF_NN0_.
+  cell gf180mcu_fd_sc_mcu7t5v0__dffnsnq_1 (noninv, pins=4, area=79.03) is a direct match for cell type $_DFF_NN1_.
+  cell gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 (noninv, pins=4, area=74.64) is a direct match for cell type $_DFF_PN0_.
+  cell gf180mcu_fd_sc_mcu7t5v0__dffsnq_1 (noninv, pins=4, area=79.03) is a direct match for cell type $_DFF_PN1_.
+  cell gf180mcu_fd_sc_mcu7t5v0__dffnrsnq_1 (noninv, pins=5, area=94.39) is a direct match for cell type $_DFFSR_NNN_.
+  cell gf180mcu_fd_sc_mcu7t5v0__dffrsnq_1 (noninv, pins=5, area=85.61) is a direct match for cell type $_DFFSR_PNN_.
+  final dff cell mappings:
+    \gf180mcu_fd_sc_mcu7t5v0__dffnq_1 _DFF_N_ (.CLKN( C), .D( D), .Q( Q));
+    \gf180mcu_fd_sc_mcu7t5v0__dffq_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    \gf180mcu_fd_sc_mcu7t5v0__dffnrnq_1 _DFF_NN0_ (.CLKN( C), .D( D), .Q( Q), .RN( R));
+    \gf180mcu_fd_sc_mcu7t5v0__dffnsnq_1 _DFF_NN1_ (.CLKN( C), .D( D), .Q( Q), .SETN( R));
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RN( R));
+    \gf180mcu_fd_sc_mcu7t5v0__dffsnq_1 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SETN( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFE_NN_
+    unmapped dff cell: $_DFFE_NP_
+    unmapped dff cell: $_DFFE_PN_
+    unmapped dff cell: $_DFFE_PP_
+    \gf180mcu_fd_sc_mcu7t5v0__dffnrsnq_1 _DFFSR_NNN_ (.CLKN( C), .D( D), .Q( Q), .RN( R), .SETN( S));
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \gf180mcu_fd_sc_mcu7t5v0__dffrsnq_1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .RN( R), .SETN( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+7.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+<suppressed ~12 debug messages>
+Mapping DFF cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath':
+  mapped 107 $_DFF_PN0_ cells to \gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 cells.
+  mapped 9 $_DFF_PN1_ cells to \gf180mcu_fd_sc_mcu7t5v0__dffsnq_1 cells.
+Mapping DFF cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top':
+Mapping DFF cells in module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper':
+  mapped 23 $_DFF_PN0_ cells to \gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 cells.
+Mapping DFF cells in module `\mac_controller':
+  mapped 4 $_DFF_PN0_ cells to \gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 cells.
+  mapped 1 $_DFF_PN1_ cells to \gf180mcu_fd_sc_mcu7t5v0__dffsnq_1 cells.
+Mapping DFF cells in module `\tt_um_ccen621':
+
+8. Executing ABC pass (technology mapping using ABC).
+
+8.1. Extracting gate netlist of module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath' to `<abc-temp-dir>/input.blif'..
+Extracted 1183 gates and 1309 wires to a netlist network with 126 inputs and 116 outputs.
+
+8.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /home/JIHANE/.ciel/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__tt_025C_3v30.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.11 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__antenna" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_3".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_12".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_16".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnrnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnrnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnrnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnrsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnrsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnrsnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnsnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrsnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffsnq_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__endcap" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_16" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_32" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_64" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fillcap_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fillcap_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fillcap_16" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fillcap_32" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fillcap_64" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__filltie" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__hold".
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtn_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtn_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtn_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_3".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_12".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_16".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrsnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latsnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffsnq_4".
+ABC: Library "gf180mcu_fd_sc_mcu7t5v0__tt_025C_3v30" from "/home/JIHANE/.ciel/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__tt_025C_3v30.lib" has 145 cells (84 skipped: 48 seq; 15 tri-state; 21 no func; 0 dont_use).  Time =     0.21 sec
+ABC: Memory =   29.96 MB. Time =     0.21 sec
+ABC: Warning: Detected 6 multi-output gates (for example, "gf180mcu_fd_sc_mcu7t5v0__addf_1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+8.1.2. Re-integrating ABC results.
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__and2_1 cells:       25
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__and3_1 cells:        4
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__and4_1 cells:        1
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__aoi211_1 cells:        2
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__aoi21_1 cells:       46
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__aoi221_1 cells:        2
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__aoi22_1 cells:        9
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__clkinv_1 cells:       32
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__mux2_1 cells:       28
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nand2_1 cells:      200
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nand3_1 cells:       15
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nand4_1 cells:        2
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nor2_1 cells:       72
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nor3_1 cells:        9
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nor4_1 cells:        2
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai211_1 cells:        7
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai21_1 cells:       74
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai22_1 cells:        3
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai31_1 cells:        6
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__or2_1 cells:       29
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__or3_1 cells:        3
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__or4_1 cells:        1
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__xnor2_1 cells:       15
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__xnor3_1 cells:        8
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__xor2_1 cells:       41
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__xor3_1 cells:       21
+ABC RESULTS:        internal signals:     1067
+ABC RESULTS:           input signals:      126
+ABC RESULTS:          output signals:      116
+Removing temp directory.
+
+8.2. Extracting gate netlist of module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top' to `<abc-temp-dir>/input.blif'..
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+8.3. Extracting gate netlist of module `$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper' to `<abc-temp-dir>/input.blif'..
+Extracted 89 gates and 148 wires to a netlist network with 59 inputs and 33 outputs.
+
+8.3.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /home/JIHANE/.ciel/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__tt_025C_3v30.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.10 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__antenna" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_3".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_12".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_16".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnrnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnrnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnrnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnrsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnrsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnrsnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnsnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrsnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffsnq_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__endcap" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_16" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_32" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_64" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fillcap_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fillcap_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fillcap_16" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fillcap_32" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fillcap_64" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__filltie" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__hold".
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtn_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtn_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtn_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_3".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_12".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_16".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrsnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latsnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffsnq_4".
+ABC: Library "gf180mcu_fd_sc_mcu7t5v0__tt_025C_3v30" from "/home/JIHANE/.ciel/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__tt_025C_3v30.lib" has 145 cells (84 skipped: 48 seq; 15 tri-state; 21 no func; 0 dont_use).  Time =     0.19 sec
+ABC: Memory =   29.96 MB. Time =     0.19 sec
+ABC: Warning: Detected 6 multi-output gates (for example, "gf180mcu_fd_sc_mcu7t5v0__addf_1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+8.3.2. Re-integrating ABC results.
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__and2_1 cells:        9
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__and3_1 cells:        1
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__aoi211_1 cells:        1
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__aoi21_1 cells:        1
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__aoi22_1 cells:        5
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__clkinv_1 cells:       17
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__mux2_1 cells:       22
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nand2_1 cells:        8
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nand4_1 cells:        2
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nor2_1 cells:        4
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nor3_1 cells:        4
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nor4_1 cells:        2
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai211_1 cells:        1
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai21_1 cells:        1
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai22_1 cells:        3
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai31_1 cells:        1
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__or2_1 cells:        1
+ABC RESULTS:        internal signals:       56
+ABC RESULTS:           input signals:       59
+ABC RESULTS:          output signals:       33
+Removing temp directory.
+
+8.4. Extracting gate netlist of module `\mac_controller' to `<abc-temp-dir>/input.blif'..
+Extracted 23 gates and 32 wires to a netlist network with 9 inputs and 8 outputs.
+
+8.4.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /home/JIHANE/.ciel/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__tt_025C_3v30.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.12 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__antenna" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_3".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_12".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__bufz_16".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnrnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnrnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnrnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnrsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnrsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnrsnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffnsnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffrsnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__dffsnq_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__endcap" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_16" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_32" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fill_64" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fillcap_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fillcap_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fillcap_16" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fillcap_32" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__fillcap_64" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__filltie" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__hold".
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtn_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtn_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtn_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "gf180mcu_fd_sc_mcu7t5v0__icgtp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_3".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_12".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "gf180mcu_fd_sc_mcu7t5v0__invz_16".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latrsnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__latsnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffsnq_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffsnq_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "gf180mcu_fd_sc_mcu7t5v0__sdffsnq_4".
+ABC: Library "gf180mcu_fd_sc_mcu7t5v0__tt_025C_3v30" from "/home/JIHANE/.ciel/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__tt_025C_3v30.lib" has 145 cells (84 skipped: 48 seq; 15 tri-state; 21 no func; 0 dont_use).  Time =     0.22 sec
+ABC: Memory =   29.96 MB. Time =     0.22 sec
+ABC: Warning: Detected 6 multi-output gates (for example, "gf180mcu_fd_sc_mcu7t5v0__addf_1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+8.4.2. Re-integrating ABC results.
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__and3_1 cells:        1
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__aoi21_1 cells:        1
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__clkinv_1 cells:        5
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nand2_1 cells:        2
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nor2_1 cells:        2
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__nor3_1 cells:        1
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai211_1 cells:        1
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__oai32_1 cells:        1
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__or2_1 cells:        1
+ABC RESULTS:   gf180mcu_fd_sc_mcu7t5v0__or4_1 cells:        1
+ABC RESULTS:        internal signals:       15
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:        8
+Removing temp directory.
+
+8.5. Extracting gate netlist of module `\tt_um_ccen621' to `<abc-temp-dir>/input.blif'..
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+Removed 0 unused cells and 1407 unused wires.
+
+9. Printing statistics.
+
+=== $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath ===
+
+   Number of wires:                692
+   Number of wire bits:           1039
+   Number of public wires:          35
+   Number of public wire bits:     382
+   Number of ports:                 13
+   Number of port bits:             53
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                773
+     gf180mcu_fd_sc_mcu7t5v0__and2_1     25
+     gf180mcu_fd_sc_mcu7t5v0__and3_1      4
+     gf180mcu_fd_sc_mcu7t5v0__and4_1      1
+     gf180mcu_fd_sc_mcu7t5v0__aoi211_1      2
+     gf180mcu_fd_sc_mcu7t5v0__aoi21_1     46
+     gf180mcu_fd_sc_mcu7t5v0__aoi221_1      2
+     gf180mcu_fd_sc_mcu7t5v0__aoi22_1      9
+     gf180mcu_fd_sc_mcu7t5v0__clkinv_1     32
+     gf180mcu_fd_sc_mcu7t5v0__dffrnq_1    107
+     gf180mcu_fd_sc_mcu7t5v0__dffsnq_1      9
+     gf180mcu_fd_sc_mcu7t5v0__mux2_1     28
+     gf180mcu_fd_sc_mcu7t5v0__nand2_1    200
+     gf180mcu_fd_sc_mcu7t5v0__nand3_1     15
+     gf180mcu_fd_sc_mcu7t5v0__nand4_1      2
+     gf180mcu_fd_sc_mcu7t5v0__nor2_1     72
+     gf180mcu_fd_sc_mcu7t5v0__nor3_1      9
+     gf180mcu_fd_sc_mcu7t5v0__nor4_1      2
+     gf180mcu_fd_sc_mcu7t5v0__oai211_1      7
+     gf180mcu_fd_sc_mcu7t5v0__oai21_1     74
+     gf180mcu_fd_sc_mcu7t5v0__oai22_1      3
+     gf180mcu_fd_sc_mcu7t5v0__oai31_1      6
+     gf180mcu_fd_sc_mcu7t5v0__or2_1     29
+     gf180mcu_fd_sc_mcu7t5v0__or3_1      3
+     gf180mcu_fd_sc_mcu7t5v0__or4_1      1
+     gf180mcu_fd_sc_mcu7t5v0__xnor2_1     15
+     gf180mcu_fd_sc_mcu7t5v0__xnor3_1      8
+     gf180mcu_fd_sc_mcu7t5v0__xor2_1     41
+     gf180mcu_fd_sc_mcu7t5v0__xor3_1     21
+
+   Chip area for module '$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath': 20277.062400
+     of which used for sequential elements: 8697.382400 (42.89%)
+
+=== $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top ===
+
+   Number of wires:                 18
+   Number of wire bits:             58
+   Number of public wires:          18
+   Number of public wire bits:      58
+   Number of ports:                 14
+   Number of port bits:             54
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath      1
+     mac_controller                  1
+
+   Area for cell type \mac_controller is unknown!
+   Area for cell type $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath is unknown!
+
+=== $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper ===
+
+   Number of wires:                102
+   Number of wire bits:            187
+   Number of public wires:          29
+   Number of public wire bits:     114
+   Number of ports:                  8
+   Number of port bits:             43
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                107
+     $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top      1
+     gf180mcu_fd_sc_mcu7t5v0__and2_1      9
+     gf180mcu_fd_sc_mcu7t5v0__and3_1      1
+     gf180mcu_fd_sc_mcu7t5v0__aoi211_1      1
+     gf180mcu_fd_sc_mcu7t5v0__aoi21_1      1
+     gf180mcu_fd_sc_mcu7t5v0__aoi22_1      5
+     gf180mcu_fd_sc_mcu7t5v0__clkinv_1     17
+     gf180mcu_fd_sc_mcu7t5v0__dffrnq_1     23
+     gf180mcu_fd_sc_mcu7t5v0__mux2_1     22
+     gf180mcu_fd_sc_mcu7t5v0__nand2_1      8
+     gf180mcu_fd_sc_mcu7t5v0__nand4_1      2
+     gf180mcu_fd_sc_mcu7t5v0__nor2_1      4
+     gf180mcu_fd_sc_mcu7t5v0__nor3_1      4
+     gf180mcu_fd_sc_mcu7t5v0__nor4_1      2
+     gf180mcu_fd_sc_mcu7t5v0__oai211_1      1
+     gf180mcu_fd_sc_mcu7t5v0__oai21_1      1
+     gf180mcu_fd_sc_mcu7t5v0__oai22_1      3
+     gf180mcu_fd_sc_mcu7t5v0__oai31_1      1
+     gf180mcu_fd_sc_mcu7t5v0__or2_1      1
+
+   Area for cell type $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top is unknown!
+
+   Chip area for module '$paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper': 3253.286400
+     of which used for sequential elements: 1716.646400 (52.77%)
+
+=== mac_controller ===
+
+   Number of wires:                 25
+   Number of wire bits:             29
+   Number of public wires:          12
+   Number of public wire bits:      16
+   Number of ports:                 11
+   Number of port bits:             11
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 21
+     gf180mcu_fd_sc_mcu7t5v0__and3_1      1
+     gf180mcu_fd_sc_mcu7t5v0__aoi21_1      1
+     gf180mcu_fd_sc_mcu7t5v0__clkinv_1      5
+     gf180mcu_fd_sc_mcu7t5v0__dffrnq_1      4
+     gf180mcu_fd_sc_mcu7t5v0__dffsnq_1      1
+     gf180mcu_fd_sc_mcu7t5v0__nand2_1      2
+     gf180mcu_fd_sc_mcu7t5v0__nor2_1      2
+     gf180mcu_fd_sc_mcu7t5v0__nor3_1      1
+     gf180mcu_fd_sc_mcu7t5v0__oai211_1      1
+     gf180mcu_fd_sc_mcu7t5v0__oai32_1      1
+     gf180mcu_fd_sc_mcu7t5v0__or2_1      1
+     gf180mcu_fd_sc_mcu7t5v0__or4_1      1
+
+   Chip area for module '\mac_controller': 619.046400
+     of which used for sequential elements: 377.574400 (60.99%)
+
+=== tt_um_ccen621 ===
+
+   Number of wires:                  8
+   Number of wire bits:             43
+   Number of public wires:           8
+   Number of public wire bits:      43
+   Number of ports:                  8
+   Number of port bits:             43
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper      1
+
+   Area for cell type $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper is unknown!
+
+=== design hierarchy ===
+
+   tt_um_ccen621                     1
+     $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_tt_wrapper      1
+       $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_top      1
+         $paramod$1e90315cfa4f1a64ecf819e8ed8204f22164ff3b\mac_datapath      1
+         mac_controller              1
+
+   Number of wires:                845
+   Number of wire bits:           1356
+   Number of public wires:         102
+   Number of public wire bits:     613
+   Number of ports:                 54
+   Number of port bits:            204
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                900
+     gf180mcu_fd_sc_mcu7t5v0__and2_1     34
+     gf180mcu_fd_sc_mcu7t5v0__and3_1      6
+     gf180mcu_fd_sc_mcu7t5v0__and4_1      1
+     gf180mcu_fd_sc_mcu7t5v0__aoi211_1      3
+     gf180mcu_fd_sc_mcu7t5v0__aoi21_1     48
+     gf180mcu_fd_sc_mcu7t5v0__aoi221_1      2
+     gf180mcu_fd_sc_mcu7t5v0__aoi22_1     14
+     gf180mcu_fd_sc_mcu7t5v0__clkinv_1     54
+     gf180mcu_fd_sc_mcu7t5v0__dffrnq_1    134
+     gf180mcu_fd_sc_mcu7t5v0__dffsnq_1     10
+     gf180mcu_fd_sc_mcu7t5v0__mux2_1     50
+     gf180mcu_fd_sc_mcu7t5v0__nand2_1    210
+     gf180mcu_fd_sc_mcu7t5v0__nand3_1     15
+     gf180mcu_fd_sc_mcu7t5v0__nand4_1      4
+     gf180mcu_fd_sc_mcu7t5v0__nor2_1     78
+     gf180mcu_fd_sc_mcu7t5v0__nor3_1     14
+     gf180mcu_fd_sc_mcu7t5v0__nor4_1      4
+     gf180mcu_fd_sc_mcu7t5v0__oai211_1      9
+     gf180mcu_fd_sc_mcu7t5v0__oai21_1     75
+     gf180mcu_fd_sc_mcu7t5v0__oai22_1      6
+     gf180mcu_fd_sc_mcu7t5v0__oai31_1      7
+     gf180mcu_fd_sc_mcu7t5v0__oai32_1      1
+     gf180mcu_fd_sc_mcu7t5v0__or2_1     31
+     gf180mcu_fd_sc_mcu7t5v0__or3_1      3
+     gf180mcu_fd_sc_mcu7t5v0__or4_1      2
+     gf180mcu_fd_sc_mcu7t5v0__xnor2_1     15
+     gf180mcu_fd_sc_mcu7t5v0__xnor3_1      8
+     gf180mcu_fd_sc_mcu7t5v0__xor2_1     41
+     gf180mcu_fd_sc_mcu7t5v0__xor3_1     21
+
+   Chip area for top module '\tt_um_ccen621': 24149.395200
+     of which used for sequential elements: 377.574400 (1.56%)
+
+End of script. Logfile hash: e87e6f2cfe, CPU: user 0.73s system 0.02s, MEM: 64.57 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 61% 2x abc (1 sec), 8% 34x opt_expr (0 sec), ...

@@ -1,0 +1,8 @@
+PASS: ACC_WIDTH=16 RES_WIDTH=4
+PASS: ACC_WIDTH=16 RES_WIDTH=8
+PASS: ACC_WIDTH=24 RES_WIDTH=4
+PASS: ACC_WIDTH=24 RES_WIDTH=8
+------------------------------------
+ALL FOUR PARAMETER CONFIGURATIONS PASSED
+------------------------------------
+evidence/tb_mac_param_pipeline.v:233: $finish called at 12841110000 (1ps)

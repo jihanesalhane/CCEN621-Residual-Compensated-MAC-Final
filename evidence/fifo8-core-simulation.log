@@ -1,0 +1,3 @@
+VCD info: dumpfile evidence/fifo8_core.vcd opened for output.
+PASS: FIFO tests
+labs/tb_fifo8_core.v:133: $finish called at 166000 (1ps)

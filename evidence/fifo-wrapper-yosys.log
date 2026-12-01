@@ -1,0 +1,206 @@
+
+-- Running command `read_verilog -sv src/fifo8_core.v src/project.v; hierarchy -top tt_um_ccen621; proc; check; stat' --
+
+1. Executing Verilog-2005 frontend: src/fifo8_core.v
+Parsing SystemVerilog input from `src/fifo8_core.v' to AST representation.
+Generating RTLIL representation for module `\fifo8_core'.
+Warning: Replacing memory \mem with list of registers. See src/fifo8_core.v:59
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: src/project.v
+Parsing SystemVerilog input from `src/project.v' to AST representation.
+Generating RTLIL representation for module `\tt_um_ccen621'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \tt_um_ccen621
+Used module:     \fifo8_core
+Parameter \WIDTH = 8
+Parameter \DEPTH = 4
+
+3.2. Executing AST frontend in derive mode using pre-parsed AST for module `\fifo8_core'.
+Parameter \WIDTH = 8
+Parameter \DEPTH = 4
+Generating RTLIL representation for module `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core'.
+Warning: Replacing memory \mem with list of registers. See src/fifo8_core.v:59
+
+3.3. Analyzing design hierarchy..
+Top module:  \tt_um_ccen621
+Used module:     $paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core
+
+3.4. Analyzing design hierarchy..
+Top module:  \tt_um_ccen621
+Used module:     $paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core
+Removing unused module `\fifo8_core'.
+Removed 1 unused modules.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$src/fifo8_core.v:38$52 in module $paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.
+Marked 9 switch rules as full_case in process $proc$src/fifo8_core.v:38$52 in module $paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.
+Removed a total of 1 dead cases.
+
+4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 4 assignments to connections.
+
+4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.$proc$src/fifo8_core.v:38$52'.
+
+4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~10 debug messages>
+
+4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.$proc$src/fifo8_core.v:38$52'.
+     1/19: $2$mem2reg_wr$\mem$src/fifo8_core.v:59$43_ADDR[1:0]$67
+     2/19: $2$mem2reg_wr$\mem$src/fifo8_core.v:59$43_DATA[7:0]$68
+     3/19: $3$mem2reg_rd$\mem$src/fifo8_core.v:51$42_DATA[7:0]$64
+     4/19: $2$mem2reg_rd$\mem$src/fifo8_core.v:51$42_DATA[7:0]$63
+     5/19: $2$mem2reg_rd$\mem$src/fifo8_core.v:51$42_ADDR[1:0]$62
+     6/19: $1$mem2reg_wr$\mem$src/fifo8_core.v:59$43_DATA[7:0]$61
+     7/19: $1$mem2reg_wr$\mem$src/fifo8_core.v:59$43_ADDR[1:0]$60
+     8/19: $1$mem2reg_rd$\mem$src/fifo8_core.v:51$42_DATA[7:0]$59
+     9/19: $1$mem2reg_rd$\mem$src/fifo8_core.v:51$42_ADDR[1:0]$58
+    10/19: $0\valid[0:0]
+    11/19: $0\mem[3][7:0]
+    12/19: $0\mem[2][7:0]
+    13/19: $0\mem[1][7:0]
+    14/19: $0\mem[0][7:0]
+    15/19: $0\count[2:0]
+    16/19: $0\rd_ptr[1:0]
+    17/19: $0\wr_ptr[1:0]
+    18/19: $0\err[0:0]
+    19/19: $0\dout[7:0]
+
+4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.\dout' using process `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.$proc$src/fifo8_core.v:38$52'.
+  created $adff cell `$procdff$157' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.\valid' using process `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.$proc$src/fifo8_core.v:38$52'.
+  created $adff cell `$procdff$162' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.\err' using process `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.$proc$src/fifo8_core.v:38$52'.
+  created $adff cell `$procdff$167' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.\wr_ptr' using process `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.$proc$src/fifo8_core.v:38$52'.
+  created $adff cell `$procdff$172' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.\rd_ptr' using process `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.$proc$src/fifo8_core.v:38$52'.
+  created $adff cell `$procdff$177' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.\count' using process `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.$proc$src/fifo8_core.v:38$52'.
+  created $adff cell `$procdff$182' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.\mem[0]' using process `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.$proc$src/fifo8_core.v:38$52'.
+  created $dff cell `$procdff$189' with positive edge clock.
+Creating register for signal `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.\mem[1]' using process `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.$proc$src/fifo8_core.v:38$52'.
+  created $dff cell `$procdff$196' with positive edge clock.
+Creating register for signal `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.\mem[2]' using process `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.$proc$src/fifo8_core.v:38$52'.
+  created $dff cell `$procdff$203' with positive edge clock.
+Creating register for signal `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.\mem[3]' using process `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.$proc$src/fifo8_core.v:38$52'.
+  created $dff cell `$procdff$210' with positive edge clock.
+Creating register for signal `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.$mem2reg_rd$\mem$src/fifo8_core.v:51$42_ADDR' using process `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.$proc$src/fifo8_core.v:38$52'.
+  created $adff cell `$procdff$215' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.$mem2reg_rd$\mem$src/fifo8_core.v:51$42_DATA' using process `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.$proc$src/fifo8_core.v:38$52'.
+  created $adff cell `$procdff$220' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.$mem2reg_wr$\mem$src/fifo8_core.v:59$43_ADDR' using process `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.$proc$src/fifo8_core.v:38$52'.
+  created $adff cell `$procdff$225' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.$mem2reg_wr$\mem$src/fifo8_core.v:59$43_DATA' using process `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.$proc$src/fifo8_core.v:38$52'.
+  created $adff cell `$procdff$230' with positive edge clock and positive level reset.
+
+4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 10 empty switches in `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.$proc$src/fifo8_core.v:38$52'.
+Removing empty process `$paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.$proc$src/fifo8_core.v:38$52'.
+Cleaned up 10 empty switches.
+
+4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_ccen621.
+<suppressed ~1 debug messages>
+Optimizing module $paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core.
+<suppressed ~31 debug messages>
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module tt_um_ccen621...
+Checking module $paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core...
+Found and reported 0 problems.
+
+6. Printing statistics.
+
+=== tt_um_ccen621 ===
+
+   Number of wires:                 16
+   Number of wire bits:             58
+   Number of public wires:          15
+   Number of public wire bits:      57
+   Number of ports:                  8
+   Number of port bits:             43
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     $paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core      1
+
+=== $paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core ===
+
+   Number of wires:                153
+   Number of wire bits:            444
+   Number of public wires:          21
+   Number of public wire bits:      67
+   Number of ports:                 12
+   Number of port bits:             26
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 87
+     $add                            3
+     $adff                          10
+     $dff                            4
+     $eq                             9
+     $ge                             1
+     $logic_and                      7
+     $logic_not                      9
+     $logic_or                       2
+     $mux                           26
+     $not                           14
+     $pmux                           1
+     $sub                            1
+
+=== design hierarchy ===
+
+   tt_um_ccen621                     1
+     $paramod$c76342faba2795bb9f7122edda48f204b1464422\fifo8_core      1
+
+   Number of wires:                169
+   Number of wire bits:            502
+   Number of public wires:          36
+   Number of public wire bits:     124
+   Number of ports:                 20
+   Number of port bits:             69
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 87
+     $add                            3
+     $adff                          10
+     $dff                            4
+     $eq                             9
+     $ge                             1
+     $logic_and                      7
+     $logic_not                      9
+     $logic_or                       2
+     $mux                           26
+     $not                           14
+     $pmux                           1
+     $sub                            1
+
+Warnings: 1 unique messages, 2 total
+End of script. Logfile hash: 46f5f0034e, CPU: user 0.01s system 0.01s, MEM: 13.41 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 27% 3x read_verilog (0 sec), 23% 1x hierarchy (0 sec), ...

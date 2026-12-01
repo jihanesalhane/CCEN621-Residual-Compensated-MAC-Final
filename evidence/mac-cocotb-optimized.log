@@ -1,0 +1,31 @@
+rm -f results.xml
+mkdir -p sim_build/rtl
+/usr/bin/iverilog -o sim_build/rtl/sim.vvp -s tb -g2012 -I/home/JIHANE/ccen621/ccen621-ttgf/test/../src -f sim_build/rtl/cmds.f  /home/JIHANE/ccen621/ccen621-ttgf/test/../src/project.v /home/JIHANE/ccen621/ccen621-ttgf/test/../src/mac_tt_wrapper.v /home/JIHANE/ccen621/ccen621-ttgf/test/../src/mac_top.v /home/JIHANE/ccen621/ccen621-ttgf/test/../src/mac_controller.v /home/JIHANE/ccen621/ccen621-ttgf/test/../src/mac_datapath.v /home/JIHANE/ccen621/ccen621-ttgf/test/tb.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /home/JIHANE/ccen621/tt-env/lib/python3.12/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/rtl/sim.vvp -fst   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/home/JIHANE/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/JIHANE/ccen621/tt-env/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /home/JIHANE/ccen621/tt-env/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1795886718
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/JIHANE/ccen621/tt-env/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test.test_mac_tiny_tapeout (1/1)
+     0.00ns INFO     cocotb.tb                          Starting MAC Tiny Tapeout verification
+    21.00ns INFO     cocotb.tb                          PASS: Reset
+    81.00ns INFO     cocotb.tb                          PASS: MAC execution
+   101.00ns INFO     cocotb.tb                          PASS: Accumulator readback = 4
+   131.00ns INFO     cocotb.tb                          PASS: Residual readback = 2
+   161.00ns INFO     cocotb.tb                          PASS: MAC clear
+   161.00ns INFO     cocotb.tb                          ALL MAC TINY TAPEOUT TESTS PASSED
+   161.00ns INFO     cocotb.regression                  test.test_mac_tiny_tapeout passed
+   161.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test.test_mac_tiny_tapeout     PASS         161.00           0.00      48079.79  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                161.00           0.00      42538.58  **
+                                                        **************************************************************************************
+FST info: dumpfile tb.fst opened for output.

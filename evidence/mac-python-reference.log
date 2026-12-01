@@ -1,0 +1,238 @@
+======================================================================
+PROJECT 11: RESIDUAL-COMPENSATED INT4 MAC
+======================================================================
+Operations: 1000
+Random seed: 621
+Quantization shift: 2
+
+----------------------------------------------------------------------
+ACC_WIDTH=16, RES_WIDTH=4
+
+Rounding mode: TRUNCATE
+Full-precision final result: 110
+Compensated final result: 112
+Baseline final result: 108
+Final residual: -2
+
+RESIDUAL-COMPENSATED MAC
+Bias: 0.116
+MSE: 3.466
+Maximum absolute error: 3
+
+CONVENTIONAL MAC
+Bias: -22.16
+MSE: 612.698
+Maximum absolute error: 59
+
+Accumulator saturated: False
+
+Rounding mode: NEAREST
+Full-precision final result: 110
+Compensated final result: 108
+Baseline final result: 116
+Final residual: 2
+
+RESIDUAL-COMPENSATED MAC
+Bias: -0.056
+MSE: 1.49
+Maximum absolute error: 2
+
+CONVENTIONAL MAC
+Bias: 23.488
+MSE: 659.754
+Maximum absolute error: 57
+
+Accumulator saturated: False
+
+Rounding mode: STOCHASTIC
+Full-precision final result: 110
+Compensated final result: 112
+Baseline final result: 64
+Final residual: -2
+
+RESIDUAL-COMPENSATED MAC
+Bias: 0.008
+MSE: 2.426
+Maximum absolute error: 3
+
+CONVENTIONAL MAC
+Bias: -22.608
+MSE: 592.786
+Maximum absolute error: 49
+
+Accumulator saturated: False
+
+----------------------------------------------------------------------
+ACC_WIDTH=16, RES_WIDTH=8
+
+Rounding mode: TRUNCATE
+Full-precision final result: 110
+Compensated final result: 112
+Baseline final result: 108
+Final residual: -2
+
+RESIDUAL-COMPENSATED MAC
+Bias: 0.116
+MSE: 3.466
+Maximum absolute error: 3
+
+CONVENTIONAL MAC
+Bias: -22.16
+MSE: 612.698
+Maximum absolute error: 59
+
+Accumulator saturated: False
+
+Rounding mode: NEAREST
+Full-precision final result: 110
+Compensated final result: 108
+Baseline final result: 116
+Final residual: 2
+
+RESIDUAL-COMPENSATED MAC
+Bias: -0.056
+MSE: 1.49
+Maximum absolute error: 2
+
+CONVENTIONAL MAC
+Bias: 23.488
+MSE: 659.754
+Maximum absolute error: 57
+
+Accumulator saturated: False
+
+Rounding mode: STOCHASTIC
+Full-precision final result: 110
+Compensated final result: 112
+Baseline final result: 64
+Final residual: -2
+
+RESIDUAL-COMPENSATED MAC
+Bias: 0.008
+MSE: 2.426
+Maximum absolute error: 3
+
+CONVENTIONAL MAC
+Bias: -22.608
+MSE: 592.786
+Maximum absolute error: 49
+
+Accumulator saturated: False
+
+----------------------------------------------------------------------
+ACC_WIDTH=24, RES_WIDTH=4
+
+Rounding mode: TRUNCATE
+Full-precision final result: 110
+Compensated final result: 112
+Baseline final result: 108
+Final residual: -2
+
+RESIDUAL-COMPENSATED MAC
+Bias: 0.116
+MSE: 3.466
+Maximum absolute error: 3
+
+CONVENTIONAL MAC
+Bias: -22.16
+MSE: 612.698
+Maximum absolute error: 59
+
+Accumulator saturated: False
+
+Rounding mode: NEAREST
+Full-precision final result: 110
+Compensated final result: 108
+Baseline final result: 116
+Final residual: 2
+
+RESIDUAL-COMPENSATED MAC
+Bias: -0.056
+MSE: 1.49
+Maximum absolute error: 2
+
+CONVENTIONAL MAC
+Bias: 23.488
+MSE: 659.754
+Maximum absolute error: 57
+
+Accumulator saturated: False
+
+Rounding mode: STOCHASTIC
+Full-precision final result: 110
+Compensated final result: 112
+Baseline final result: 64
+Final residual: -2
+
+RESIDUAL-COMPENSATED MAC
+Bias: 0.008
+MSE: 2.426
+Maximum absolute error: 3
+
+CONVENTIONAL MAC
+Bias: -22.608
+MSE: 592.786
+Maximum absolute error: 49
+
+Accumulator saturated: False
+
+----------------------------------------------------------------------
+ACC_WIDTH=24, RES_WIDTH=8
+
+Rounding mode: TRUNCATE
+Full-precision final result: 110
+Compensated final result: 112
+Baseline final result: 108
+Final residual: -2
+
+RESIDUAL-COMPENSATED MAC
+Bias: 0.116
+MSE: 3.466
+Maximum absolute error: 3
+
+CONVENTIONAL MAC
+Bias: -22.16
+MSE: 612.698
+Maximum absolute error: 59
+
+Accumulator saturated: False
+
+Rounding mode: NEAREST
+Full-precision final result: 110
+Compensated final result: 108
+Baseline final result: 116
+Final residual: 2
+
+RESIDUAL-COMPENSATED MAC
+Bias: -0.056
+MSE: 1.49
+Maximum absolute error: 2
+
+CONVENTIONAL MAC
+Bias: 23.488
+MSE: 659.754
+Maximum absolute error: 57
+
+Accumulator saturated: False
+
+Rounding mode: STOCHASTIC
+Full-precision final result: 110
+Compensated final result: 112
+Baseline final result: 64
+Final residual: -2
+
+RESIDUAL-COMPENSATED MAC
+Bias: 0.008
+MSE: 2.426
+Maximum absolute error: 3
+
+CONVENTIONAL MAC
+Bias: -22.608
+MSE: 592.786
+Maximum absolute error: 49
+
+Accumulator saturated: False
+
+======================================================================
+SEQUENCE-BASED REFERENCE EVALUATION COMPLETED
+======================================================================

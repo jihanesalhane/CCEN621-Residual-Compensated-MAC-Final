@@ -1,0 +1,8 @@
+PASS: ACC_WIDTH=16 RES_WIDTH=4
+PASS: ACC_WIDTH=16 RES_WIDTH=8
+PASS: ACC_WIDTH=24 RES_WIDTH=4
+PASS: ACC_WIDTH=24 RES_WIDTH=8
+------------------------------------
+ALL FOUR PARAMETER CONFIGURATIONS PASSED
+------------------------------------
+project11/tb_mac_param.v:220: $finish called at 6420690000 (1ps)

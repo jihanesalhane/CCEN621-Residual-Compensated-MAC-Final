@@ -1,0 +1,2 @@
+PASS: AND gate
+labs/tb_and_gate.v:22: $finish called at 4 (1s)

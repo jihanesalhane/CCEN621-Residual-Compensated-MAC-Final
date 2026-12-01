@@ -1,0 +1,16 @@
+Operation 1: latency = 3 active cycles
+Operation 2: latency = 3 active cycles
+Operation 3: latency = 3 active cycles
+Operation 4: latency = 3 active cycles
+Operation 5: latency = 3 active cycles
+Operation 6: latency = 3 active cycles
+Operation 7: latency = 3 active cycles
+Operation 8: latency = 3 active cycles
+Operation 9: latency = 3 active cycles
+Operation 10: latency = 3 active cycles
+--------------------------------
+Average active-stage latency = 3.000000 cycles
+Clock period = 55 ns
+Elapsed edge-to-edge latency = 110 ns
+--------------------------------
+project11/tb_mac_latency.v:94: $finish called at 2365000 (1ps)

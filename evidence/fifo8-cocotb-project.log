@@ -1,0 +1,30 @@
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /home/JIHANE/ccen621/tt-env/lib/python3.12/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/rtl/sim.vvp -fst   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/home/JIHANE/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/JIHANE/ccen621/tt-env/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /home/JIHANE/ccen621/tt-env/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1795856720
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/JIHANE/ccen621/tt-env/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test.test_fifo (1/1)
+ 20001.00ns INFO     cocotb.tb                          Checking reset
+ 20001.00ns INFO     cocotb.tb                          Writing data
+ 60001.00ns INFO     cocotb.tb                          Checking overflow
+ 80001.00ns INFO     cocotb.tb                          Checking simultaneous full read/write
+ 90001.00ns INFO     cocotb.tb                          Reading FIFO data
+130001.00ns INFO     cocotb.tb                          Checking underflow
+150001.00ns INFO     cocotb.tb                          Checking simultaneous empty read/write
+170001.00ns INFO     cocotb.tb                          PASS: FIFO project tests completed
+170001.00ns INFO     cocotb.regression                  test.test_fifo passed
+170001.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test.test_fifo                 PASS      170001.00           0.00   58516109.06  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0             170001.00           0.00   52083639.69  **
+                                                        **************************************************************************************
+FST info: dumpfile tb.fst opened for output.

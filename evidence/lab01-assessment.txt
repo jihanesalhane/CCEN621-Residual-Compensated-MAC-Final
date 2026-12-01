@@ -1,0 +1,19 @@
+Lab 01 - Engineering Assessment
+
+The inverter and two-input AND gate were implemented
+in Verilog and verified using self-checking testbenches.
+Both simulations passed.
+
+Generic Yosys synthesis reported one logic cell for
+each circuit with zero reported problems.
+
+GF180MCU D technology mapping was also completed.
+The inverter mapped to clkinv_1 with an area of
+8.7808 um2. The AND gate mapped to and2_1 with
+an area of 17.5616 um2.
+
+The typical library corner was TT, 25C, 1.80V.
+
+The initial Tiny Tapeout hardening run completed
+with warnings. Full physical sign-off has not
+yet been established.

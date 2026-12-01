@@ -1,0 +1,15 @@
+VCD info: dumpfile project11/mac_compare.vcd opened for output.
+Starting Python reference comparison
+SHIFT=2, ACC_WIDTH=16, RES_WIDTH=8
+PASS operation 1: A=3 B=1 ACC=0 RES=3 BASE=0
+PASS operation 2: A=3 B=1 ACC=4 RES=2 BASE=0
+PASS operation 3: A=-3 B=1 ACC=4 RES=-1 BASE=0
+PASS operation 4: A=-3 B=1 ACC=0 RES=0 BASE=0
+PASS operation 5: A=3 B=1 ACC=4 RES=-1 BASE=4
+PASS operation 6: A=3 B=1 ACC=8 RES=-2 BASE=8
+PASS operation 7: A=-3 B=1 ACC=4 RES=-1 BASE=4
+PASS operation 8: A=-3 B=1 ACC=0 RES=0 BASE=0
+--------------------------------------
+ALL PYTHON REFERENCE COMPARISON TESTS PASSED
+--------------------------------------
+project11/tb_mac_compare.v:172: $finish called at 220000 (1ps)

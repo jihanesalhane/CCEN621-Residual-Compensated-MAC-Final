@@ -1,0 +1,24 @@
+
+FILE: project11/mac_compare.vcd
+-------------------------------------------------------
+accumulator:
+  Bit transitions: 8
+  Value changes:   6
+baseline_accumulator:
+  Bit transitions: 6
+  Value changes:   4
+residual:
+  Bit transitions: 36
+  Value changes:   8
+
+FILE: project11/mac_stochastic.vcd
+-------------------------------------------------------
+accumulator:
+  Bit transitions: 2384
+  Value changes:   885
+baseline_accumulator:
+  Bit transitions: 2166
+  Value changes:   826
+residual:
+  Bit transitions: 3037
+  Value changes:   655

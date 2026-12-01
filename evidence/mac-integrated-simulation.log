@@ -1,0 +1,6 @@
+VCD info: dumpfile project11/mac_top.vcd opened for output.
+Starting integrated MAC tests
+--------------------------------
+ALL INTEGRATED MAC TESTS PASSED
+--------------------------------
+project11/tb_mac_top.v:115: $finish called at 176000 (1ps)

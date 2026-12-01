@@ -1,0 +1,5 @@
+Starting MAC controller tests
+--------------------------------
+ALL MAC CONTROLLER TESTS PASSED
+--------------------------------
+project11/tb_mac_controller.v:116: $finish called at 151000 (1ps)

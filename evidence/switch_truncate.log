@@ -1,0 +1,8 @@
+VCD info: dumpfile project11/switch_truncate.vcd opened for output.
+MODE=0
+OPERATIONS=1000
+FINAL ACC=112
+FINAL BASE=108
+FINAL RES=-2
+SWITCHING TEST PASSED
+project11/tb_mac_switching.v:118: $finish called at 165138500 (1ps)

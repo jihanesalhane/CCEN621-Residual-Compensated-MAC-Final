@@ -1,0 +1,43 @@
+LAB 02 - FIFO ENGINEERING ASSESSMENT
+
+Design:
+8-bit synchronous FIFO
+Depth: 4 entries
+
+Implementation:
+- Parameterized Verilog FIFO core.
+- Read and write pointers.
+- Occupancy counter.
+- Full, empty and almost-full flags.
+- Sticky overflow and underflow error flag.
+- Simultaneous read/write support.
+
+Verification:
+- Icarus Verilog simulation: PASS.
+- Cocotb project test: PASS (1/1).
+- Reset checks: PASS.
+- Overflow and underflow checks: PASS.
+- Simultaneous operation checks: PASS.
+- Yosys structural check: 0 problems.
+- No latch cells reported in Yosys log.
+
+Implementation note:
+Yosys replaced the FIFO memory array with registers.
+This produced a non-fatal synthesis warning.
+
+Evidence:
+- fifo8-core-simulation.log
+- fifo8-cocotb-project.log
+- fifo-wrapper-yosys.log
+- fifo8-cocotb-waveform.fst
+- Lab02_FIFO_waveform.png
+- fifo8-cocotb-final.log
+
+Additional final verification:
+- Occupancy constrained to 0 through 4 after every FIFO transaction.
+- Read pointer constrained to 0 through 3.
+- Write pointer constrained to 0 through 3.
+- Explicit write pointer wraparound verified.
+- Explicit read pointer wraparound verified.
+- Final Cocotb result: 1 PASS, 0 FAIL, 0 SKIP.
+- Final report: fifo8-cocotb-final.log

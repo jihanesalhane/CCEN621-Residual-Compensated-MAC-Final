@@ -1,0 +1,8 @@
+VCD info: dumpfile project11/switch_nearest.vcd opened for output.
+MODE=1
+OPERATIONS=1000
+FINAL ACC=108
+FINAL BASE=116
+FINAL RES=2
+SWITCHING TEST PASSED
+project11/tb_mac_switching.v:118: $finish called at 165138500 (1ps)

@@ -1,0 +1,10 @@
+VCD info: dumpfile project11/mac_tt_wrapper.vcd opened for output.
+Starting professor-protocol wrapper tests
+PASS: MAC execution and status
+PASS: Accumulator readback = 4
+PASS: Residual readback = 2
+PASS: MAC clear
+----------------------------------------
+ALL PROFESSOR-PROTOCOL WRAPPER TESTS PASSED
+----------------------------------------
+project11/tb_mac_tt_wrapper.v:123: $finish called at 186000 (1ps)

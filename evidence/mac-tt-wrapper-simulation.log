@@ -1,0 +1,9 @@
+VCD info: dumpfile project11/mac_tt_wrapper.vcd opened for output.
+Starting Tiny Tapeout MAC wrapper tests
+PASS: Accumulator readback = 4
+PASS: Residual readback = 2
+PASS: MAC clear
+--------------------------------
+ALL 3 WRAPPER TESTS PASSED
+--------------------------------
+project11/tb_mac_tt_wrapper.v:116: $finish called at 181000 (1ps)

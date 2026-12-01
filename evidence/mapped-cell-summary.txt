@@ -1,0 +1,5 @@
+GF180 MAPPED CELL RESULTS
+Inverter: clkinv_1, 1 cell, 8.7808 um2
+AND gate: and2_1, 1 cell, 17.5616 um2
+PDK: gf180mcuD
+Corner: TT, 25C, 1.80V

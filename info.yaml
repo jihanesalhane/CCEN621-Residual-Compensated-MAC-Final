@@ -1,0 +1,59 @@
+# Tiny Tapeout project information
+project:
+  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  title: "Residual-Compensated INT4 MAC"
+  author: "Jihane"
+  description: "An INT4 multiply-accumulate circuit with residual error compensation."
+  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
+  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+
+  # How many tiles your design occupies? A single tile is about 340x160 uM.
+  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 3x4 or 4x4
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module: "tt_um_ccen621"
+  # List your project's source files here.
+  # Source files must be in ./src and you must list each source file separately, one per line.
+  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  source_files:
+    - "project.v"
+    - "mac_tt_wrapper.v"
+    - "mac_top.v"
+    - "mac_controller.v"
+    - "mac_datapath.v"
+  # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+  # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+  
+pinout:
+  # Inputs: packet control
+  ui[0]: "packet_start"
+  ui[1]: "packet_last"
+  ui[2]: "packet_valid"
+  ui[3]: "round_mode_0"
+  ui[4]: "round_mode_1"
+  ui[5]: "opcode_0"
+  ui[6]: "opcode_1"
+  ui[7]: "opcode_2"
+
+  # Outputs: MAC status
+  uo[0]: "busy"
+  uo[1]: "done"
+  uo[2]: "error"
+  uo[3]: "saturated"
+  uo[4]: "ready"
+  uo[5]: "reserved_5"
+  uo[6]: "reserved_6"
+  uo[7]: "reserved_7"
+
+  # Bidirectional data bus
+  uio[0]: "DATA0"
+  uio[1]: "DATA1"
+  uio[2]: "DATA2"
+  uio[3]: "DATA3"
+  uio[4]: "DATA4"
+  uio[5]: "DATA5"
+  uio[6]: "DATA6"
+  uio[7]: "DATA7"
+
+# Do not change!
+yaml_version: 6
