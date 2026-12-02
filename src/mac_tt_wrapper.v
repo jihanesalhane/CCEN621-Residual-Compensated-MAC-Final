@@ -16,11 +16,12 @@ module mac_tt_wrapper #(
     input wire rst_n
 );
 
-    localparam CMD_LOAD  = 3'b001;
-    localparam CMD_EXEC  = 3'b010;
-    localparam CMD_ACC   = 3'b011;
-    localparam CMD_RES   = 3'b100;
-    localparam CMD_CLEAR = 3'b101;
+    localparam CMD_LOAD     = 3'b001;
+    localparam CMD_EXEC     = 3'b010;
+    localparam CMD_ACC      = 3'b011;
+    localparam CMD_RES      = 3'b100;
+    localparam CMD_CLEAR    = 3'b101;
+    localparam CMD_BASELINE = 3'b110;
 
     wire [2:0] opcode = ui_in[7:5];
     wire [1:0] mode = ui_in[4:3];
@@ -147,6 +148,17 @@ module mac_tt_wrapper #(
                         end
                     end
 
+                    CMD_BASELINE: begin
+                        if (uio_in[1:0] < (ACC_WIDTH+7)/8) begin
+                            read_data <=
+                                $unsigned(baseline_accumulator) >>
+                                (8 * uio_in[1:0]);
+                            read_pending <= 1;
+                        end else begin
+                            protocol_error <= 1;
+                        end
+                    end
+
                     CMD_RES: begin
                         read_data <= residual;
                         read_pending <= 1;
@@ -165,8 +177,6 @@ module mac_tt_wrapper #(
             end
         end
     end
-
-    wire _unused = &{baseline_accumulator, 1'b0};
 
 endmodule
 
