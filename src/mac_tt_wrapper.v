@@ -37,7 +37,8 @@ module mac_tt_wrapper #(
 
     reg [7:0] read_data;
     reg read_pending;
-    reg read_active;
+    (* keep = "true" *) reg read_active_data;
+    (* keep = "true" *) reg read_inactive_oe;
 
     reg protocol_error;
 
@@ -59,8 +60,8 @@ module mac_tt_wrapper #(
         busy
     };
 
-    assign uio_oe = read_active ? 8'hFF : 8'h00;
-    assign uio_out = read_active ? read_data : 8'h00;
+    assign uio_oe = read_inactive_oe ? 8'h00 : 8'hFF;
+    assign uio_out = read_active_data ? read_data : 8'h00;
 
     mac_top #(
         .ACC_WIDTH(ACC_WIDTH),
@@ -96,7 +97,8 @@ module mac_tt_wrapper #(
 
             read_data <= 0;
             read_pending <= 0;
-            read_active <= 0;
+            read_active_data <= 0;
+            read_inactive_oe <= 1;
 
             protocol_error <= 0;
 
@@ -106,18 +108,21 @@ module mac_tt_wrapper #(
             clear_reg <= 0;
 
             if (read_pending) begin
-                read_active <= 1;
+                read_active_data <= 1;
+                read_inactive_oe <= 0;
                 read_pending <= 0;
             end
 
             if (!ena) begin
-                read_active <= 0;
+                read_active_data <= 0;
+            read_inactive_oe <= 1;
                 read_pending <= 0;
             end
 
             else if (packet_valid) begin
 
-                read_active <= 0;
+                read_active_data <= 0;
+            read_inactive_oe <= 1;
                 read_pending <= 0;
 
                 case (opcode)

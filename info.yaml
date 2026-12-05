@@ -27,7 +27,7 @@ project:
 pinout:
   # Inputs: packet control
   ui[0]: "packet_start"
-  ui[1]: "packet_last"
+  ui[1]: ""
   ui[2]: "packet_valid"
   ui[3]: "round_mode_0"
   ui[4]: "round_mode_1"
