@@ -1,0 +1,10 @@
+Local input: tt_um_ccen621.gds
+Output: tt_um_jihanesalhane_int4mac.gds
+Original SHA-256: 2a8448e598afd4fa04bd47877f0dbece6a9ed317af17c5559ab0bc0f57d7bf1d
+Packaged SHA-256: d21978485877f09ca80d9cb4e5776ecd69d8b946fdf79e2a5575d70119c5b922
+GDS structures: 77
+Modified GDS records: {6: 1}
+Verification: restoring the original top name gives the original GDS byte for byte.
+LEF: renamed MACRO, FOREIGN and its corresponding END.
+Verilog: renamed the powered gate-level top declaration.
+No rehardening, timing analysis, or portal submission performed.
